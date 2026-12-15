@@ -18,7 +18,7 @@ h3 { font-family: 'Trebuchet MS', Tahoma, Arial, sans-serif; font-size: 15px; co
 .nav { width: 214px; padding: 12px; background: linear-gradient(#7ba2e7, #6375d6); }
 .pane { margin-bottom: 14px; }
 .pane-main { margin-top: 6px; }
-.pane .head { position: relative; height: 25px; line-height: 25px; padding: 0 0 0 12px; background: url(/img/xp/header.png) 0 0 / 100% 100% no-repeat; color: #215dc6; font: bold 11px Tahoma, Arial, sans-serif; }
+.pane .head { position: relative; height: 25px; padding: 0 0 0 12px; background: url(/img/xp/header.png) 0 0 / 100% 100% no-repeat; color: #215dc6; font: bold 11px Tahoma, Arial, sans-serif; line-height: 25px; }
 .pane-main .head { padding-left: 42px; background-image: url(/img/xp/header-main.png); color: #ffffff; }
 .pane-main .head img { position: absolute; left: 5px; top: -4px; width: 30px; height: 30px; }
 .nav a.i-home { background-image: url(/img/xp/i-home.png); }
