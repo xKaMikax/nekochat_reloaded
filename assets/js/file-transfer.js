@@ -7,7 +7,7 @@
 (() => {
   const words = {
     ru: {
-      attach: 'Прикрепить файл', draw: 'Нарисовать в Paint', paintTooBig: 'Рисунок слишком большой, чтобы передать его в чат. Сохраните его в файл и прикрепите.', infinity: 'Infinity Memory', infinityHint: 'Ещё и сохранить на сервере Nekochat Reloaded (до {max}): получатель скачает файл и позже, по ссылке',
+      attach: 'Прикрепить файл', draw: 'Нарисовать в Paint', attachFile: 'Файл...', write: 'Написать в Блокноте', paintTooBig: 'Рисунок слишком большой, чтобы передать его в чат. Сохраните его в файл и прикрепите.', infinity: 'Infinity Memory', infinityHint: 'Ещё и сохранить на сервере Nekochat Reloaded (до {max}): получатель скачает файл и позже, по ссылке',
       remove: 'Убрать', sendFiles: 'Файлов: {count}', tooBig: 'Файл «{name}» больше {max}', tooBigInfinity: 'Файл «{name}» больше {max}: Infinity Memory его не возьмёт, он уйдёт только напрямую',
       noChat: 'Сначала откройте чат', sending: 'Отправка…', sent: 'Отправлено', notConfirmed: 'Получатель не подтвердил', failed: 'Не удалось отправить: {error}',
       receiving: 'Получение…', received: 'Получено', save: 'Сохранить', close: 'Закрыть', from: 'от {name}', to: 'для {name}', transfers: 'Передача файлов',
@@ -18,7 +18,7 @@
       decline: 'Отклонить', incomingFile: 'Файл от {name}: {file}', updateTitle: 'Нужно обновить Nekochat Reloaded', updateText: 'Сервер просит версию {min} или новее, а у вас {version}. Обновите клиент: Панель управления → Windows Update.',
     },
     en: {
-      attach: 'Attach a file', draw: 'Draw in Paint', paintTooBig: 'The picture is too big to hand to the chat. Save it to a file and attach it.', infinity: 'Infinity Memory', infinityHint: 'Also keep it on the Nekochat Reloaded server (up to {max}): the receiver can download it later from a link',
+      attach: 'Attach a file', draw: 'Draw in Paint', attachFile: 'File...', write: 'Write in Notepad', paintTooBig: 'The picture is too big to hand to the chat. Save it to a file and attach it.', infinity: 'Infinity Memory', infinityHint: 'Also keep it on the Nekochat Reloaded server (up to {max}): the receiver can download it later from a link',
       remove: 'Remove', sendFiles: 'Files: {count}', tooBig: 'The file "{name}" is larger than {max}', tooBigInfinity: 'The file "{name}" is larger than {max}: Infinity Memory will not take it, it goes directly only',
       noChat: 'Open a chat first', sending: 'Sending…', sent: 'Sent', notConfirmed: 'The receiver did not confirm', failed: 'Could not send: {error}',
       receiving: 'Receiving…', received: 'Received', save: 'Save', close: 'Close', from: 'from {name}', to: 'to {name}', transfers: 'File transfers',
@@ -61,7 +61,7 @@
   document.addEventListener('click', event => {
     const remove = event.target.closest?.('.attach-remove'); if (remove) { const [gone] = pending.splice(Number(remove.dataset.index), 1); if (gone?.preview) URL.revokeObjectURL(gone.preview); renderAttachments(); }
     if (event.target.closest?.('#attach-myfiles')) openMyFiles();
-    if (event.target.closest?.('#attach-button')) $$('#attach-file')?.click();
+    if (event.target.closest?.('#attach-button')) openAttachMenu(event);
   });
   document.addEventListener('change', event => {
     if (event.target.id === 'attach-file') { addFiles([...event.target.files]); event.target.value = ''; }
@@ -327,31 +327,42 @@
   for (const name of ['pointerup', 'pointercancel']) document.addEventListener(name, stopPress, true);
   document.addEventListener('click', event => { if (Date.now() < suppressClick) { event.preventDefault(); event.stopPropagation(); } }, true);
 
-  // ---- Paint (an add-on): "Draw" next to the paperclip opens Paint for this chat, and a picture Paint sends
-  // (localStorage nk_paint_send: { chat, image, name, at }) is attached and sent to that chat at once.
-  function placeDrawButton() {
-    const attach = $$('#attach-button'); if (!attach || $$('#paint-button')) return;
-    const button = document.createElement('button'); button.type = 'button'; button.id = 'paint-button'; button.className = attach.className;
-    button.innerHTML = '<img src="assets/images/paint-16.png" alt="">';
-    const holder = document.createElement('div'); holder.className = 'emoji-control attach-control'; holder.append(button);
-    attach.parentElement.after(holder);
-    const sync = () => { button.disabled = attach.disabled; button.parentElement.hidden = !(desktopControls?.openAddon && window.nkAddonInstalled?.('paint')); button.title = tr('draw'); button.setAttribute('aria-label', tr('draw')); };
-    new MutationObserver(sync).observe(attach, { attributes: true, attributeFilter: ['disabled'] });
-    window.addEventListener('nk-addons-ready', sync); window.addEventListener('nk-addons-changed', sync); sync();
-    button.addEventListener('click', () => { if (current) desktopControls.openAddon('paint', { chat: chatKey(current.kind, current.data.id) }); });
+  // ---- The paperclip: a file, or (when the add-ons are installed) a picture drawn in Paint or a text written in Notepad.
+  // Paint and Notepad open for this chat (#chat=room:1) and hand back what they send through localStorage
+  // (nk_paint_send / nk_notepad_send: { chat, image | text, name, at }); it is attached and sent to that chat at once.
+  const MAKERS = [{ addon: 'paint', key: 'draw', icon: 'assets/images/paint-16.png' }, { addon: 'notepad', key: 'write', icon: 'assets/images/notepad-16.png' }];
+  function closeAttachMenu() { $$('#attach-menu')?.remove(); }
+  function openAttachMenu(event) {
+    const makers = desktopControls?.openAddon ? MAKERS.filter(item => window.nkAddonInstalled?.(item.addon)) : [];
+    if (!makers.length) { $$('#attach-file')?.click(); return; }
+    if ($$('#attach-menu')) { closeAttachMenu(); return; }
+    event.stopPropagation();
+    const menu = document.createElement('div'); menu.id = 'attach-menu'; menu.className = 'status-menu attach-menu';
+    menu.innerHTML = [`<button type="button" data-attach="file"><img src="assets/images/attach.png" alt="">${esc(tr('attachFile'))}</button>`,
+      ...makers.map(item => `<button type="button" data-attach="${item.addon}"><img src="${item.icon}" alt="">${esc(tr(item.key))}</button>`)].join('');
+    $$('#attach-button').parentElement.append(menu);
+    menu.addEventListener('click', choice => {
+      const what = choice.target.closest('[data-attach]')?.dataset.attach; closeAttachMenu();
+      if (what === 'file') $$('#attach-file')?.click();
+      else if (what && current) desktopControls.openAddon(what, { chat: chatKey(current.kind, current.data.id) });
+    });
   }
-  placeDrawButton();
+  document.addEventListener('mousedown', event => { if (!event.target.closest?.('#attach-menu, #attach-button')) closeAttachMenu(); });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape') closeAttachMenu(); });
+  // A click in another window (Paint, Notepad, the desktop) takes the focus away: the menu closes, as menus do.
+  window.addEventListener('blur', closeAttachMenu);
   window.addEventListener('storage', async event => {
-    if (event.key !== 'nk_paint_send' || !event.newValue) return;
+    if ((event.key !== 'nk_paint_send' && event.key !== 'nk_notepad_send') || !event.newValue) return;
     let note; try { note = JSON.parse(event.newValue); } catch { return; }
-    try { localStorage.removeItem('nk_paint_send'); } catch {}
-    if (!note || Date.now() - Number(note.at) > 60000 || !/^data:image\/png;base64,/.test(String(note.image))) return;
+    try { localStorage.removeItem(event.key); } catch {}
+    const isText = event.key === 'nk_notepad_send';
+    if (!note || Date.now() - Number(note.at) > 60000 || (isText ? typeof note.text !== 'string' : !/^data:image\/png;base64,/.test(String(note.image)))) return;
     const [, kind, id] = /^(room|dm):(\d+)$/.exec(String(note.chat || '')) || [];
     if (kind && (!current || chatKey(current.kind, current.data.id) !== `${kind}:${id}`)) await openChat(kind, Number(id));
     if (!current) return;
-    const blob = await (await fetch(note.image)).blob();
-    const name = /^[\w .()-]{1,80}\.png$/i.test(note.name || '') ? note.name : 'drawing.png';
-    addFiles([new File([blob], name, { type: 'image/png' })]);
+    const blob = isText ? new Blob([note.text.replace(/\r?\n/g, '\r\n')], { type: 'text/plain' }) : await (await fetch(note.image)).blob();
+    const name = isText ? (/^[\w .()-]{1,80}\.txt$/i.test(note.name || '') ? note.name : 'text.txt') : (/^[\w .()-]{1,80}\.png$/i.test(note.name || '') ? note.name : 'drawing.png');
+    addFiles([new File([blob], name, { type: isText ? 'text/plain' : 'image/png' })]);
     sendAttachments();
   });
 })();

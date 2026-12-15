@@ -499,3 +499,12 @@ html[data-login-ui="messenger"][data-login-ui] .welcome-screen { display: flex; 
 html[data-login-ui="messenger"][data-login-ui] .welcome-screen::before { content: ''; position: static; display: block; width: 72px; height: 72px; background: url('../images/nekochat_icon.png') center / contain no-repeat; box-shadow: none; animation: nk-signing-in 1.2s ease-in-out infinite alternate; }
 html[data-login-ui="messenger"][data-login-ui] .welcome-screen::after { content: attr(data-label); position: static; display: block; color: #1c3f94; font: 11px Tahoma, sans-serif; text-align: center; }
 @keyframes nk-signing-in { from { opacity: .45; transform: scale(.94); } to { opacity: 1; transform: scale(1); } }
+
+/* the paperclip's menu: a file, or a picture from Paint / a text from Notepad (when installed) */
+.attach-control { position: relative; }
+.status-menu.attach-menu { top: auto; bottom: calc(100% + 2px); left: 0; right: auto; width: max-content; min-width: 170px; }
+.status-menu.attach-menu img { width: 16px; height: 16px; }
+/* the menu sits inside the composer, whose buttons are XP push buttons: its items are plain menu rows */
+.chat-app .composer .attach-menu button, .composer .attach-menu button { width: auto !important; min-width: 0 !important; max-width: none !important; height: auto !important; min-height: 0 !important; margin: 0 !important; padding: 4px 10px !important; border: 0 !important; border-image: none !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; color: #000 !important; font: 12px Tahoma, sans-serif !important; text-align: left; white-space: nowrap; }
+.chat-app .composer .attach-menu button:hover, .composer .attach-menu button:focus-visible { background: var(--xp-theme-highlight, #316ac5) !important; color: #fff !important; }
+.status-menu.attach-menu { z-index: 50; white-space: nowrap; }
