@@ -444,3 +444,58 @@ mark.search-hit { background: #ffe680; color: inherit; }mark.search-hit.current 
 .my-files-buttons .xp-button, .my-files-delete { min-width: 72px; height: 24px; padding: 0 10px; font-size: 11px; }
 .my-files-dialog .dialog-title { padding-left: 14px; margin: 0; }
 .my-files-buttons .xp-button, .my-files-delete { width: auto !important; flex: none; }
+.bot-tag { display: inline-block; margin-left: 6px; padding: 0 2px; border: 3px solid transparent; border-image: var(--xp-button-normal, linear-gradient(#fff, #d4d0c8)) 4 fill; background: transparent; color: var(--xp-theme-windowtext, #000); font: bold 9px/11px Tahoma, Arial, sans-serif; text-shadow: none; vertical-align: middle; }
+.ask-hint { padding: 3px 10px; border-top: 1px solid var(--xp-theme-buttonshadow, #aca899); background: var(--xp-theme-window, #ece9d8); color: var(--xp-theme-windowtext, #000); font-size: 11px; }
+.ask-hint[hidden] { display: none; }
+
+/* Messenger sign-in (loginUi: 'messenger', the XP desktop of the web version): not a Windows logon but the sign-in of
+   a messenger of the early 2000s - a narrow white window, the logo on top, the saved accounts as a list, the fields
+   one under the other and a Sign In button. The attribute twice: the narrow window must win over the phone rules of
+   web.css, android.css and ios.css. */
+html[data-login-ui="messenger"][data-login-ui] .login-screen { display: flex; flex-direction: column; justify-content: flex-start; overflow-y: auto; color: #000; background: linear-gradient(#ffffff, #eef3fd 55%, #d9e4f8) !important; }  /* !important: the XP logon sets its wallpaper inline */
+html[data-login-ui="messenger"][data-login-ui] .xp-logon-main { display: block; width: 100%; margin: 0; padding: 0 22px; }
+/* a stretched window stretches the sign-in with it, like a messenger window: the fields grow, the header and footer span it */
+html[data-login-ui="messenger"][data-login-ui] .xp-logon-brand { position: relative; width: auto; min-height: 0; display: block; margin: 0 -22px 14px; padding: 18px 18px 14px 86px; border: 0; border-bottom: 1px solid #b9cbee; background: linear-gradient(#ffffff, #e9f0fc); text-align: left; }
+html[data-login-ui="messenger"][data-login-ui] .neko-logon-mark { display: block; color: #1c3f94; font: bold 17px 'Trebuchet MS', Tahoma, sans-serif; text-shadow: none; }
+html[data-login-ui="messenger"][data-login-ui] .neko-logon-mark img { position: absolute; left: 18px; top: 12px; width: 56px; height: 56px; filter: drop-shadow(1px 2px 2px rgba(0, 40, 120, .3)); }
+html[data-login-ui="messenger"][data-login-ui] .xp-logon-brand p { margin: 3px 0 0; color: #555; font-size: 11px; text-shadow: none; }
+/* the tile with the Nekochat logo repeats the header: only a chosen saved account shows its tile */
+html[data-login-ui="messenger"][data-login-ui] .login-screen:not(.account-selected) .xp-user-tile { display: none; }
+html[data-login-ui="messenger"][data-login-ui] .xp-logon-accounts { width: 100%; min-height: 0; padding: 0; }
+html[data-login-ui="messenger"][data-login-ui] .saved-users { width: 100%; border: 1px solid #7f9db9; background: #fff; }
+html[data-login-ui="messenger"][data-login-ui] .saved-users:empty { display: none; }
+html[data-login-ui="messenger"][data-login-ui] .saved-user { min-height: 40px; margin: 0; padding: 3px 6px; border-radius: 0; color: #000; font: 11px Tahoma, sans-serif; text-shadow: none; }
+html[data-login-ui="messenger"][data-login-ui] .saved-user:hover { background: #316ac5; color: #fff; }
+html[data-login-ui="messenger"][data-login-ui] .saved-user .xp-user-avatar { width: 32px; height: 32px; border-width: 1px; border-color: #7f9db9; box-shadow: none; }
+html[data-login-ui="messenger"][data-login-ui] .saved-user:hover .xp-user-avatar { border-color: #fff; }
+html[data-login-ui="messenger"][data-login-ui] .saved-user-note { color: #5a6a8a; }
+html[data-login-ui="messenger"][data-login-ui] .saved-user:hover small { color: #fff; }
+html[data-login-ui="messenger"][data-login-ui] .other-user { margin: 8px 0 0; color: #0033cc; font: 11px Tahoma, sans-serif; text-shadow: none; }
+html[data-login-ui="messenger"][data-login-ui] .login-card.xp-logon-user, html[data-login-ui="messenger"][data-login-ui] .login-screen.account-selected .xp-logon-user { width: 100%; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; color: #000; font: 11px Tahoma, sans-serif; }
+html[data-login-ui="messenger"][data-login-ui] .xp-user-tile { gap: 8px; margin-bottom: 10px; }
+html[data-login-ui="messenger"][data-login-ui] .xp-user-tile .xp-user-avatar { width: 40px; height: 40px; border-width: 1px; border-color: #7f9db9; box-shadow: none; background: #fff; }
+html[data-login-ui="messenger"][data-login-ui] .xp-user-tile b { color: #1c3f94; font: bold 13px Tahoma, sans-serif; text-shadow: none; }
+html[data-login-ui="messenger"][data-login-ui] .xp-user-tile small { color: #4a5a7a; }
+html[data-login-ui="messenger"][data-login-ui] .xp-logon-fields { width: 100%; padding: 0; }
+html[data-login-ui="messenger"][data-login-ui] .xp-logon-fields label, html[data-login-ui="messenger"][data-login-ui] .login-screen.account-selected .xp-logon-fields label:first-child { display: block; margin: 0 0 8px; color: #1c3f94; font-size: 11px; text-shadow: none; }
+html[data-login-ui="messenger"][data-login-ui] .xp-logon-fields .register-only { display: none; }
+html[data-login-ui="messenger"][data-login-ui] .login-card.registering .xp-logon-fields .register-only { display: block; }
+html[data-login-ui="messenger"][data-login-ui] .xp-logon-fields input, html[data-login-ui="messenger"][data-login-ui] .login-screen.account-selected .xp-logon-fields input { height: 21px; margin-top: 2px; border: 1px solid var(--nk-border, #7f9db9); box-shadow: none; font: 11px Tahoma, sans-serif; }
+html[data-login-ui="messenger"][data-login-ui] .xp-logon-fields .login-submit, html[data-login-ui="messenger"][data-login-ui] .login-screen.account-selected .xp-logon-fields .login-submit { position: static; display: block; width: auto; min-width: 86px; height: 23px; margin: 12px auto 0; padding: 0 14px; border: 1px solid #003c74; border-radius: 3px; background: linear-gradient(#fff, #ecebe6 86%, #d6d0c5); box-shadow: none; color: transparent; font: 11px Tahoma, sans-serif; line-height: 21px; }
+html[data-login-ui="messenger"][data-login-ui] .xp-logon-fields .login-submit::after { content: attr(data-label); color: #000; }
+html[data-login-ui="messenger"][data-login-ui] .xp-logon-fields .login-submit:hover { box-shadow: inset 0 0 0 2px #f8b33a; }
+html[data-login-ui="messenger"][data-login-ui] .xp-logon-user .auth-error { width: 100%; margin: 8px 0 0; color: #c00000; text-align: center; text-shadow: none; }
+html[data-login-ui="messenger"][data-login-ui] .xp-logon-user .auth-links { width: 100%; align-items: center; margin: 6px 0 0; padding-top: 8px; border-top: 1px solid #c5d2ee; }
+html[data-login-ui="messenger"][data-login-ui] .xp-logon-user .auth-links button { color: #0033cc; font-size: 11px; text-decoration: underline; text-shadow: none; }
+html[data-login-ui="messenger"][data-login-ui] .classic-server-options, html[data-login-ui="messenger"][data-login-ui] .classic-actions { display: none; }
+html[data-login-ui="messenger"][data-login-ui] .xp-server-info { position: static; margin: 10px auto 0; color: #4a5a7a; text-shadow: none; }
+html[data-login-ui="messenger"][data-login-ui] .xp-logon-footer { position: static; flex-direction: column; align-items: center; gap: 6px; width: 100%; min-height: 0; margin-top: auto; padding: 10px 16px 12px; border-top: 1px solid #b9cbee; background: transparent; }
+html[data-login-ui="messenger"][data-login-ui] .xp-logon-footer #change-server { color: #0033cc; font: 11px Tahoma, sans-serif; text-shadow: none; }
+html[data-login-ui="messenger"][data-login-ui] .server-switch { color: #1c3f94; text-shadow: none; }
+html[data-login-ui="messenger"][data-login-ui] .server-switch input { width: 100%; border-color: var(--nk-border, #7f9db9); }
+html[data-login-ui="messenger"][data-login-ui] .xp-logon-footer small { max-width: none; color: #4a5a7a; text-align: center; text-shadow: none; }
+/* Signing in: the messenger's own little "Signing in..." instead of XP's big Welcome screen */
+html[data-login-ui="messenger"][data-login-ui] .welcome-screen { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; border: 0; background: linear-gradient(#ffffff, #eef3fd 55%, #d9e4f8); color: transparent; font-size: 0; text-shadow: none; }
+html[data-login-ui="messenger"][data-login-ui] .welcome-screen::before { content: ''; position: static; display: block; width: 72px; height: 72px; background: url('../images/nekochat_icon.png') center / contain no-repeat; box-shadow: none; animation: nk-signing-in 1.2s ease-in-out infinite alternate; }
+html[data-login-ui="messenger"][data-login-ui] .welcome-screen::after { content: attr(data-label); position: static; display: block; color: #1c3f94; font: 11px Tahoma, sans-serif; text-align: center; }
+@keyframes nk-signing-in { from { opacity: .45; transform: scale(.94); } to { opacity: 1; transform: scale(1); } }

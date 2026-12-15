@@ -82,8 +82,8 @@ function playServerSound(kind, status = 0) {
   return playSound('default');
 }
 const translations = {
-  ru: { games: 'Сапёр', gamePlay: 'Играть', gameChallenge2: '🎮 {name} вызывает вас на «{game}»: у всех одна и та же раздача. Кто лучше?', gameInviteTitle: 'Приглашение в игру', gameInviteText: '{name} приглашает вас сыграть в «{game}».', gameDecline: 'Отклонить', gameNoServer: 'Сервер Nekochat Reloaded не поддерживает игры. Обновите его до версии 0.9.', gameStartFailed: 'Не удалось начать игру.', gameEnded: 'Эта игра уже закончилась.', gameNeedsAddon: 'Чтобы играть, установите дополнение «Сапёр» в окне «Обновление Nekochat Reloaded».', gameOpenCatalog: 'Открыть обновление', gameChallenge: '🎮 {name} вызывает на «Сапёр» ({level}). Кто пройдёт быстрее?', logonUnread: 'Непрочитанных сообщений: {count}', logonLast: 'Последний вход: {when}', loginHint: 'Чтобы начать, выберите учётную запись', loginTitle: 'Вход в Nekochat', liveMessages: 'Сообщения реального времени', username: 'Имя пользователя', password: 'Пароль', displayName: 'Отображаемое имя', createAccount: 'Создать учётную запись', backToLogin: 'Вернуться ко входу', otherUser: 'Другой пользователь', chooseOtherUser: '← Выбрать другого пользователя', changeServer: 'Сменить URL сервера', loginFooter: 'После входа можно общаться в комнатах и личных диалогах.', rooms: 'Комнаты', direct: 'Личные', theme: 'Тема', chooseChat: 'Выберите комнату или диалог.', send: 'Отправить ›', search: 'Поиск...', emoji: 'Эмодзи', allEmoji: 'Все', emojiSearch: 'Поиск emoji…', emojiFound: 'Найдено', signIn: 'Войти', register: 'Создать учётную запись', ok: 'ОК', cancel: 'Отмена', serverUrl: 'URL сервера', editProfile: 'Изменить профиль', personalize: 'Панель управления', changeUser: 'Сменить пользователя', logout: 'Выйти из аккаунта', error: 'Ошибка', loginError: 'Ошибка входа', sessionEnded: 'Сеанс завершён', sessionExpired: 'Сохранённая сессия истекла. Войдите снова.', connectionFailed: 'Не удалось подключиться к серверу. Проверьте URL сервера и подключение к сети.', serverError: 'Ошибка сервера ({status})', historyFormat: 'Сервер вернул историю в неизвестном формате.', loadMessages: 'Не удалось загрузить сообщения', socketConnecting: 'Соединение с сервером ещё устанавливается.', callStart: 'Не удалось начать звонок', callAccept: 'Не удалось принять звонок', microphone: 'Не удалось включить микрофон', sendMessage: 'Не удалось отправить сообщение', screenShare: 'Демонстрация экрана', screenAccess: 'Не удалось получить доступ к экрану. Проверьте, что в системе доступен захват экрана, и повторите попытку.', roomAudioUnsupported: 'Аудиозвонки в комнатах API не поддерживает.', screenUnsupported: 'Демонстрация экрана не поддерживается этой версией Electron.', vp8Unsupported: 'Кодек VP8 недоступен для демонстрации экрана.', opusUnsupported: 'В этой версии приложения нет поддержки Opus WebCodecs.', opusConfigUnsupported: 'Opus 48 кГц не поддержан этим Chromium.', roomCreate: 'Не удалось создать комнату', themeApply: 'Не удалось применить тему', themeImport: 'Не удалось импортировать тему', imageUpload: 'Не удалось загрузить изображение.', importingTheme: 'Импорт темы…', themeInstalled: 'Тема добавлена и применена.', call: 'Звонок', incomingCall: 'Входящий звонок: {name}', outgoingCall: 'Звонок: {name}', callWaiting: 'Ожидание ответа…', callConnecting: 'Подключение микрофона…', callConnected: 'Разговор по Opus', you: 'Вы', user: 'Пользователь' },
-  en: { games: 'Minesweeper', gamePlay: 'Play', gameChallenge2: '🎮 {name} challenges you to {game}: everyone gets the same deal. Who does better?', gameInviteTitle: 'Game invitation', gameInviteText: '{name} invites you to play {game}.', gameDecline: 'Decline', gameNoServer: 'The Nekochat Reloaded server does not support games. Update it to version 0.9.', gameStartFailed: 'Could not start the game.', gameEnded: 'This game is over.', gameNeedsAddon: 'To play, install the Minesweeper add-on in Nekochat Reloaded Update.', gameOpenCatalog: 'Open Update', gameChallenge: '🎮 {name} challenges you to Minesweeper ({level}). Who is fastest?', logonUnread: '{count} unread messages', logonLast: 'Last logged on: {when}', loginHint: 'To begin, choose an account', loginTitle: 'Sign in to Nekochat', liveMessages: 'Real-time messages', username: 'Username', password: 'Password', displayName: 'Display name', createAccount: 'Create an account', backToLogin: 'Back to sign in', otherUser: 'Other user', chooseOtherUser: '← Choose another user', changeServer: 'Change Server URL', loginFooter: 'After signing in, you can chat in rooms and direct messages.', rooms: 'Rooms', direct: 'Direct', theme: 'Theme', chooseChat: 'Choose a room or conversation.', send: 'Send ›', search: 'Search...', emoji: 'Emoji', allEmoji: 'All', emojiSearch: 'Search emoji…', emojiFound: 'Found', signIn: 'Sign in', register: 'Create account', ok: 'OK', cancel: 'Cancel', serverUrl: 'Server URL', editProfile: 'Edit profile', personalize: 'Control Panel', changeUser: 'Change user', logout: 'Log out', error: 'Error', loginError: 'Sign-in error', sessionEnded: 'Session ended', sessionExpired: 'The saved session has expired. Sign in again.', connectionFailed: 'Could not connect to the server. Check the server URL and network connection.', serverError: 'Server error ({status})', historyFormat: 'The server returned message history in an unknown format.', loadMessages: 'Could not load messages', socketConnecting: 'The connection to the server is still being established.', callStart: 'Could not start the call', callAccept: 'Could not accept the call', microphone: 'Could not enable the microphone', sendMessage: 'Could not send the message', screenShare: 'Screen sharing', screenAccess: 'Could not access the screen. Check that screen capture is available and try again.', roomAudioUnsupported: 'The API does not support audio calls in rooms.', screenUnsupported: 'Screen sharing is not supported by this version of Electron.', vp8Unsupported: 'VP8 is unavailable for screen sharing.', opusUnsupported: 'This version of the app does not support Opus WebCodecs.', opusConfigUnsupported: 'Opus 48 kHz is not supported by this Chromium build.', roomCreate: 'Could not create the room', themeApply: 'Could not apply the theme', themeImport: 'Could not import the theme', imageUpload: 'Could not upload the image.', importingTheme: 'Importing theme…', themeInstalled: 'Theme added and applied.', call: 'Call', incomingCall: 'Incoming call: {name}', outgoingCall: 'Calling: {name}', callWaiting: 'Waiting for an answer…', callConnecting: 'Connecting microphone…', callConnected: 'Opus call', you: 'You', user: 'User' },
+  ru: { games: 'Сапёр', gamePlay: 'Играть', gameChallenge2: '🎮 {name} вызывает вас на «{game}»: у всех одна и та же раздача. Кто лучше?', gameInviteTitle: 'Приглашение в игру', gameInviteText: '{name} приглашает вас сыграть в «{game}».', gameDecline: 'Отклонить', gameNoServer: 'Сервер Nekochat Reloaded не поддерживает игры. Обновите его до версии 0.9.', gameStartFailed: 'Не удалось начать игру.', gameEnded: 'Эта игра уже закончилась.', gameNeedsAddon: 'Чтобы играть, установите дополнение «Сапёр» в окне «Обновление Nekochat Reloaded».', gameOpenCatalog: 'Открыть обновление', watchGames: 'Смотреть игры…', watchTitle: 'Игры, которые идут сейчас', watchLink: 'Скопировать ссылку для зрителей', watchLinkDone: 'Ссылка скопирована. Отправьте её друзьям: по ней партию можно смотреть в браузере.', watchEmpty: 'Сейчас никто не играет.', watchRow: '{game}: игроков {n}, идёт {m} мин', watchClose: 'Закрыть', watchHint: 'Вы будете зрителем: ходить нельзя.', gameChallenge: '🎮 {name} вызывает на «Сапёр» ({level}). Кто пройдёт быстрее?', logonUnread: 'Непрочитанных сообщений: {count}', logonLast: 'Последний вход: {when}', loginHint: 'Чтобы начать, выберите учётную запись', loginTitle: 'Вход в Nekochat', liveMessages: 'Сообщения реального времени', username: 'Имя пользователя', password: 'Пароль', displayName: 'Отображаемое имя', createAccount: 'Создать учётную запись', backToLogin: 'Вернуться ко входу', otherUser: 'Другой пользователь', chooseOtherUser: '← Выбрать другого пользователя', changeServer: 'Сменить URL сервера', loginFooter: 'После входа можно общаться в комнатах и личных диалогах.', rooms: 'Комнаты', direct: 'Личные', theme: 'Тема', chooseChat: 'Выберите комнату или диалог.', send: 'Отправить ›', search: 'Поиск...', emoji: 'Эмодзи', allEmoji: 'Все', emojiSearch: 'Поиск emoji…', emojiFound: 'Найдено', signIn: 'Войти', register: 'Создать учётную запись', ok: 'ОК', cancel: 'Отмена', serverUrl: 'URL сервера', editProfile: 'Изменить профиль', personalize: 'Панель управления', changeUser: 'Сменить пользователя', logout: 'Выйти из аккаунта', error: 'Ошибка', loginError: 'Ошибка входа', sessionEnded: 'Сеанс завершён', sessionExpired: 'Сохранённая сессия истекла. Войдите снова.', connectionFailed: 'Не удалось подключиться к серверу. Проверьте URL сервера и подключение к сети.', serverError: 'Ошибка сервера ({status})', historyFormat: 'Сервер вернул историю в неизвестном формате.', loadMessages: 'Не удалось загрузить сообщения', socketConnecting: 'Соединение с сервером ещё устанавливается.', callStart: 'Не удалось начать звонок', callAccept: 'Не удалось принять звонок', microphone: 'Не удалось включить микрофон', sendMessage: 'Не удалось отправить сообщение', screenShare: 'Демонстрация экрана', screenAccess: 'Не удалось получить доступ к экрану. Проверьте, что в системе доступен захват экрана, и повторите попытку.', roomAudioUnsupported: 'Аудиозвонки в комнатах API не поддерживает.', screenUnsupported: 'Демонстрация экрана не поддерживается этой версией Electron.', vp8Unsupported: 'Кодек VP8 недоступен для демонстрации экрана.', opusUnsupported: 'В этой версии приложения нет поддержки Opus WebCodecs.', opusConfigUnsupported: 'Opus 48 кГц не поддержан этим Chromium.', roomCreate: 'Не удалось создать комнату', themeApply: 'Не удалось применить тему', themeImport: 'Не удалось импортировать тему', imageUpload: 'Не удалось загрузить изображение.', importingTheme: 'Импорт темы…', themeInstalled: 'Тема добавлена и применена.', call: 'Звонок', incomingCall: 'Входящий звонок: {name}', outgoingCall: 'Звонок: {name}', callWaiting: 'Ожидание ответа…', callConnecting: 'Подключение микрофона…', callConnected: 'Разговор по Opus', you: 'Вы', user: 'Пользователь' },
+  en: { games: 'Minesweeper', gamePlay: 'Play', gameChallenge2: '🎮 {name} challenges you to {game}: everyone gets the same deal. Who does better?', gameInviteTitle: 'Game invitation', gameInviteText: '{name} invites you to play {game}.', gameDecline: 'Decline', gameNoServer: 'The Nekochat Reloaded server does not support games. Update it to version 0.9.', gameStartFailed: 'Could not start the game.', gameEnded: 'This game is over.', gameNeedsAddon: 'To play, install the Minesweeper add-on in Nekochat Reloaded Update.', gameOpenCatalog: 'Open Update', watchGames: 'Watch games…', watchTitle: 'Games being played now', watchLink: 'Copy the spectator link', watchLinkDone: 'Link copied. Send it to your friends: they can watch the game in a browser.', watchEmpty: 'Nobody is playing right now.', watchRow: '{game}: {n} players, {m} min', watchClose: 'Close', watchHint: 'You will be a spectator: you cannot move.', gameChallenge: '🎮 {name} challenges you to Minesweeper ({level}). Who is fastest?', logonUnread: '{count} unread messages', logonLast: 'Last logged on: {when}', loginHint: 'To begin, choose an account', loginTitle: 'Sign in to Nekochat', liveMessages: 'Real-time messages', username: 'Username', password: 'Password', displayName: 'Display name', createAccount: 'Create an account', backToLogin: 'Back to sign in', otherUser: 'Other user', chooseOtherUser: '← Choose another user', changeServer: 'Change Server URL', loginFooter: 'After signing in, you can chat in rooms and direct messages.', rooms: 'Rooms', direct: 'Direct', theme: 'Theme', chooseChat: 'Choose a room or conversation.', send: 'Send ›', search: 'Search...', emoji: 'Emoji', allEmoji: 'All', emojiSearch: 'Search emoji…', emojiFound: 'Found', signIn: 'Sign in', register: 'Create account', ok: 'OK', cancel: 'Cancel', serverUrl: 'Server URL', editProfile: 'Edit profile', personalize: 'Control Panel', changeUser: 'Change user', logout: 'Log out', error: 'Error', loginError: 'Sign-in error', sessionEnded: 'Session ended', sessionExpired: 'The saved session has expired. Sign in again.', connectionFailed: 'Could not connect to the server. Check the server URL and network connection.', serverError: 'Server error ({status})', historyFormat: 'The server returned message history in an unknown format.', loadMessages: 'Could not load messages', socketConnecting: 'The connection to the server is still being established.', callStart: 'Could not start the call', callAccept: 'Could not accept the call', microphone: 'Could not enable the microphone', sendMessage: 'Could not send the message', screenShare: 'Screen sharing', screenAccess: 'Could not access the screen. Check that screen capture is available and try again.', roomAudioUnsupported: 'The API does not support audio calls in rooms.', screenUnsupported: 'Screen sharing is not supported by this version of Electron.', vp8Unsupported: 'VP8 is unavailable for screen sharing.', opusUnsupported: 'This version of the app does not support Opus WebCodecs.', opusConfigUnsupported: 'Opus 48 kHz is not supported by this Chromium build.', roomCreate: 'Could not create the room', themeApply: 'Could not apply the theme', themeImport: 'Could not import the theme', imageUpload: 'Could not upload the image.', importingTheme: 'Importing theme…', themeInstalled: 'Theme added and applied.', call: 'Call', incomingCall: 'Incoming call: {name}', outgoingCall: 'Calling: {name}', callWaiting: 'Waiting for an answer…', callConnecting: 'Connecting microphone…', callConnected: 'Opus call', you: 'You', user: 'User' },
 };
 function t(key, values = {}) { return String((translations[displaySettings?.language === 'en' ? 'en' : 'ru'] || translations.ru)[key] || key).replace(/\{(\w+)\}/g, (_, name) => values[name] ?? ''); }
 // Call states are keys, so the call window follows the chosen language.
@@ -115,16 +115,20 @@ Object.assign(translations.ru, { dns: 'DNS', dns_system: 'Системный', d
 Object.assign(translations.en, { dns: 'DNS', dns_system: 'System default', dns_cloudflare: 'Cloudflare (1.1.1.1)', dns_google: 'Google (8.8.8.8)', dns_quad9: 'Quad9 (9.9.9.9)', dns_adguard: 'AdGuard DNS', dns_custom: 'Custom DNS-over-HTTPS…' });
 Object.assign(translations.ru, { refreshList: 'Обновить список', searchChats: 'Поиск чатов', createRoom: 'Создать комнату', close: 'Закрыть', closeButton: 'Закрыть', userAccounts: 'Учётные записи пользователей', back: '← Назад', home: 'Домой', relatedTasks: 'Связанные задачи', help: 'Справка', profileHelp: 'Настройте профиль Nekochat.', pickTask: 'Выберите задачу…', taskDetailsLong: 'Изменить статус и описание', status: 'Статус', about: 'О себе', profileColour: 'Цвет профиля', changeAvatar: 'Сменить аватар', save: 'Сохранить', xpAppearance: 'Оформление Windows XP', themeDialogHint: 'Выберите установленную тему рамки или добавьте файл', installedThemes: 'Установленные темы', apply: 'Применить', addTheme: 'Добавить тему…', roomMembers: 'Участники комнаты' });
 Object.assign(translations.en, { refreshList: 'Refresh list', searchChats: 'Search chats', createRoom: 'Create room', close: 'Close', closeButton: 'Close', userAccounts: 'User Accounts', back: '← Back', home: 'Home', relatedTasks: 'Related Tasks', help: 'Help', profileHelp: 'Set up your Nekochat profile.', pickTask: 'Pick a task…', taskDetailsLong: 'Change status and description', status: 'Status', about: 'About me', profileColour: 'Profile colour', changeAvatar: 'Change avatar', save: 'Save', xpAppearance: 'Windows XP appearance', themeDialogHint: 'Choose an installed frame theme or add a file', installedThemes: 'Installed themes', apply: 'Apply', addTheme: 'Add theme…', roomMembers: 'Room members' });
-Object.assign(translations.ru, { unknownError: 'Неизвестная ошибка.', unknown: 'Неизвестно', messagePlaceholder: 'Сообщение...', members: 'Участники', membersTitle: 'Участники: # {name}', membersUnavailable: 'Список участников пока недоступен.', memberCount: '{count} участник(ов)', startCall: 'Позвонить', room: 'Комната', callRinging: 'Вам звонят', serverUrlInvalid: 'URL сервера должен начинаться с http:// или https://', enterAccountDetails: 'Введите данные учётной записи', taskDetails: 'Изменить сведения', taskAvatar: 'Сменить рисунок', taskBanner: 'Сменить баннер', taskColour: 'Изменить цвет профиля', themeElectronOnly: 'Настройки темы доступны только в приложении Nekochat Reloaded.', notDelivered: 'Не доставлено. Нажмите, чтобы отправить снова.' });
-Object.assign(translations.en, { unknownError: 'Unknown error.', unknown: 'Unknown', messagePlaceholder: 'Message...', members: 'Members', membersTitle: 'Members: # {name}', membersUnavailable: 'The member list is not available yet.', memberCount: '{count} member(s)', startCall: 'Call', room: 'Room', callRinging: 'Incoming call…', serverUrlInvalid: 'Server URL must start with http:// or https://', enterAccountDetails: 'Enter your account details', taskDetails: 'Change details', taskAvatar: 'Change picture', taskBanner: 'Change banner', taskColour: 'Change profile colour', themeElectronOnly: 'Theme settings are only available in the Nekochat Reloaded app.', notDelivered: 'Not delivered. Click to send again.' });
+Object.assign(translations.ru, { botTag: 'БОТ', aiTag: 'ИИ', askHint: 'Вопрос для ИИ @neko: ответ придёт обычным сообщением от него.', askWaiting: '@neko думает… ответ придёт через 15–40 секунд.', unknownError: 'Неизвестная ошибка.', unknown: 'Неизвестно', messagePlaceholder: 'Сообщение...', members: 'Участники', membersTitle: 'Участники: # {name}', membersUnavailable: 'Список участников пока недоступен.', memberCount: '{count} участник(ов)', startCall: 'Позвонить', room: 'Комната', callRinging: 'Вам звонят', serverUrlInvalid: 'URL сервера должен начинаться с http:// или https://', enterAccountDetails: 'Введите данные учётной записи', taskDetails: 'Изменить сведения', taskAvatar: 'Сменить рисунок', taskBanner: 'Сменить баннер', taskColour: 'Изменить цвет профиля', themeElectronOnly: 'Настройки темы доступны только в приложении Nekochat Reloaded.', notDelivered: 'Не доставлено. Нажмите, чтобы отправить снова.' });
+Object.assign(translations.en, { botTag: 'BOT', aiTag: 'AI', askHint: 'A question for the AI @neko: the answer comes as a normal message from it.', askWaiting: '@neko is thinking… the answer comes in 15–40 seconds.', unknownError: 'Unknown error.', unknown: 'Unknown', messagePlaceholder: 'Message...', members: 'Members', membersTitle: 'Members: # {name}', membersUnavailable: 'The member list is not available yet.', memberCount: '{count} member(s)', startCall: 'Call', room: 'Room', callRinging: 'Incoming call…', serverUrlInvalid: 'Server URL must start with http:// or https://', enterAccountDetails: 'Enter your account details', taskDetails: 'Change details', taskAvatar: 'Change picture', taskBanner: 'Change banner', taskColour: 'Change profile colour', themeElectronOnly: 'Theme settings are only available in the Nekochat Reloaded app.', notDelivered: 'Not delivered. Click to send again.' });
 function applyDisplaySettings(settings) {
   displaySettings = { ...displaySettings, ...settings };
   const language = displaySettings.language === 'en' ? 'en' : 'ru';
   const text = translations[language];
   document.documentElement.lang = language;
-  document.documentElement.dataset.loginUi = displaySettings.loginUi === 'classic' ? 'classic' : 'xp';
+  document.documentElement.dataset.loginUi = ['classic', 'messenger'].includes(displaySettings.loginUi) ? displaySettings.loginUi : 'xp';
+  // The messenger sign-in writes its button and its "Signing in..." (CSS shows them from data-label).
+  $('#auth-submit').dataset.label = language === 'en' ? 'Sign In' : 'Войти';
+  $('#welcome-screen').dataset.label = language === 'en' ? 'Signing in...' : 'Выполняется вход...';
   renderDnsControls();
   document.querySelectorAll('[data-i18n]').forEach(node => { node.textContent = text[node.dataset.i18n] || node.textContent; });
+  if (document.documentElement.dataset.loginUi === 'messenger') $('.xp-logon-brand p').textContent = language === 'en' ? 'Sign in to your account' : 'Войдите в свою учётную запись';
   // Tooltips, screen-reader labels and placeholders use data-i18n-label.
   document.querySelectorAll('[data-i18n-label]').forEach(node => { const value = text[node.dataset.i18nLabel]; if (!value) return; ['aria-label', 'title', 'placeholder'].forEach(name => { if (node.hasAttribute(name)) node.setAttribute(name, value); }); });
   $('#search').placeholder = text.search; $('#message-input').placeholder = text.messagePlaceholder;
@@ -179,7 +183,7 @@ function renderSavedUsers() {
   $('#auth-form').hidden = sessions.length > 0;
   $('#back-to-users').hidden = true;
 }
-function showAuthScreen() { $('#chat-app').hidden = true; $('#auth-screen').hidden = false; $('#welcome-screen').hidden = true; renderSavedUsers(); refreshServerInfo(); }
+function showAuthScreen() { $('#chat-app').hidden = true; $('#auth-screen').hidden = false; $('#welcome-screen').hidden = true; renderSavedUsers(); refreshServerInfo(); desktopControls?.loginState?.(false); }
 function showLoginForm() { $('#auth-screen').classList.remove('account-selected'); $('#auth-form').hidden = false; $('#saved-users').hidden = true; $('#show-login-form').hidden = true; $('#back-to-users').hidden = savedSessions().length === 0; $('#auth-error').textContent = ''; $('#login-selected-avatar').innerHTML = '<img src="assets/images/nekochat_icon.png" alt="Nekochat">'; $('#login-selected-name').textContent = t('loginTitle'); $('#login-selected-hint').textContent = t('enterAccountDetails'); }
 function showWelcome() { $('#auth-screen').hidden = false; $('#welcome-screen').hidden = false; }
 async function useSavedSession(index) {
@@ -188,7 +192,12 @@ async function useSavedSession(index) {
   if (!session.token) { API = session.server; localStorage.setItem('nk_server_url', API); $('#server-url').value = API; $('#classic-server-url').value = API; showLoginForm(); $('#auth-username').value = session.user?.username || ''; $('#auth-password')?.focus(); return; }
   API = session.server; token = session.token; localStorage.setItem('nk_server_url', API); localStorage.setItem('nk_token', token); $('#server-url').value = API; $('#classic-server-url').value = API; showWelcome();
   try { const user = await api('/api/me'); rememberSession(user); setLoggedIn(user, true); await refresh(); }
-  catch (error) { writeSavedSessions(savedSessions().filter(item => item?.key !== session.key)); token = null; localStorage.removeItem('nk_token'); showAuthScreen(); showLoginForm(); $('#auth-username').value = session.user?.username || ''; showSystemDialog(t('sessionExpired'), 'warning', t('sessionEnded')); }
+  catch (error) {
+    token = null; localStorage.removeItem('nk_token'); showAuthScreen(); showLoginForm(); $('#auth-username').value = session.user?.username || '';
+    // Only a rejected token ends the saved account; no network or a server error keeps it so the user can try again.
+    if (error.status === 401 || error.status === 403) { writeSavedSessions(savedSessions().filter(item => item?.key !== session.key)); showSystemDialog(t('sessionExpired'), 'warning', t('sessionEnded')); }
+    else showSystemDialog(error.message, 'error', t('loadMessages'));
+  }
 }
 const avatarColour = user => /^#[0-9a-f]{6}$/i.test(user?.profile_color || '') ? user.profile_color : '';
 const avatar = user => user?.avatar ? `<img src="${API}/avatars/${encodeURIComponent(user.avatar)}" alt="">` : `<span class="avatar-fallback">${esc((user?.display_name || user?.username || '?')[0].toUpperCase())}</span>`;
@@ -466,6 +475,15 @@ function clearUnread(key) { if (!unread.delete(key)) return; renderList(); updat
 const parseTime = value => new Date(typeof value === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d(:\d\d(\.\d+)?)?$/.test(value) ? `${value}Z` : value);
 const formatTime = value => parseTime(value).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
 const displayName = user => user?.display_name || user?.username || t('user');
+// Bots (is_bot) and the server's AI user @neko carry a small tag next to the name.
+const AI_USERNAME = 'neko';
+const isAi = user => user?.username === AI_USERNAME;
+const botTag = user => {
+  // The AI user @neko is tagged AI; any bot (the AI is one too) BOT. A word the name already has ("neko · AI") is not repeated.
+  const labels = [...(isAi(user) ? [t('aiTag')] : []), ...(isAi(user) || user?.is_bot === true ? [t('botTag')] : [])];
+  const label = labels.find(word => !new RegExp(`(^|[^\\p{L}])${word}($|[^\\p{L}])`, 'iu').test(displayName(user)));
+  return label ? `<span class="bot-tag">${esc(label)}</span>` : '';
+};
 const userFor = id => users.find(user => user.id === id) || (me?.id === id ? me : null);
 function fitXpLogonBackground() {
   const ratio = window.innerWidth / window.innerHeight;
@@ -475,7 +493,7 @@ function fitXpLogonBackground() {
 
 function setLoggedIn(user, announceLogin = false) {
   window.nkCheckVersion?.(user);
-  me = user; rememberSession(user); loadMutedAndMore(); $('#welcome-screen').hidden = true; $('#auth-screen').hidden = true; $('#chat-app').hidden = false;
+  me = user; rememberSession(user); loadMutedAndMore(); $('#welcome-screen').hidden = true; $('#auth-screen').hidden = true; $('#chat-app').hidden = false; desktopControls?.loginState?.(true);
   setProfileAvatarFrame(me);
   $('#me-avatar').innerHTML = avatar(me); $('#me-name').textContent = me.display_name; $('#me-handle').textContent = `@${me.username}`;
   $('#profile-avatar').innerHTML = avatar(me); $('#profile-name').textContent = me.display_name; $('#profile-bio').textContent = me.bio || t('noBio'); $('#profile-status').textContent = me.status || `● ${t('profileOnline')}`;
@@ -549,7 +567,7 @@ function showUserProfile(user) {
   const online = userOnline(user);
   $('#user-profile-avatar').innerHTML = avatar(user);
   setUserAvatarFrame($('#user-profile-avatar'), user);
-  $('#user-profile-name').textContent = displayName(user);
+  $('#user-profile-name').innerHTML = `${esc(displayName(user))}${botTag(user)}`;
   $('#user-profile-handle').textContent = `@${user.username}`;
   const shown = !userOnline(user) ? 'offline' : ['away', 'dnd'].includes(userStatus(user.id)) ? userStatus(user.id) : 'online';
   const seen = shown === 'offline' ? lastSeenText(user.id) : '';
@@ -639,7 +657,7 @@ function gameEnded(id) {
 }
 async function syncGame(id) {
   const game = await companionFetch('GET', `/games/${encodeURIComponent(id)}`); if (!game) return null;
-  gameLogWrite(id, { entries: game.log || [], ended: Boolean(game.closed), game: game.game, host: game.host, hostName: game.host_name });
+  gameLogWrite(id, { entries: game.log || [], ended: Boolean(game.closed), game: game.game, host: game.host, hostName: game.host_name, watch: game.watch || '', chat: game.chat || '' });
   return game;
 }
 function openGameWindow(game) {
@@ -650,7 +668,7 @@ async function startGame(chat, addonId) {
   const game = await companionFetch('POST', '/games', { game: addonId, chat }, true);
   if (game === false) { showSystemDialog(t('gameNoServer'), 'warning', t('games')); return; }
   if (!game) { showSystemDialog(t('gameStartFailed'), 'error', t('games')); return; }
-  gameLogWrite(game.id, { entries: game.log || [], ended: false, game: game.game, host: game.host, hostName: game.host_name });
+  gameLogWrite(game.id, { entries: game.log || [], ended: false, game: game.game, host: game.host, hostName: game.host_name, watch: game.watch || '', chat: game.chat || '' });
   openGameWindow(game);
 }
 function gameName(id) { const addon = window.nkAddonList?.().find(item => item.id === id); return addon?.name?.[displaySettings?.language === 'en' ? 'en' : 'ru'] || addon?.name?.en || id; }
@@ -672,10 +690,64 @@ function gameInvited(invite) {
   };
   dialog.show();
 }
+// ---- Watching a game (a spectator). The companion server shows every game under its own id for watching (/watch/<id>, no sign-in):
+// the public entries of the session. This window keeps asking for them and writes them into the log (nk_game_log:<id>) the game
+// window reads, the same as for a player; the spectator is a user id nobody has (me=-1), so the game window cannot move.
+const watchers = new Set();
+function startWatcher(watch, game) {
+  if (watchers.has(watch) || !companion.url) return;
+  watchers.add(watch);
+  let seq = 0; const log = { entries: [], ended: false, game, host: 0 };
+  gameLogWrite(watch, log);
+  (async () => {
+    const started = Date.now();
+    while (watchers.has(watch) && Date.now() - started < 3 * 3600 * 1000) {
+      try {
+        const response = await fetch(`${companion.url}/watch/${encodeURIComponent(watch)}?since=${seq}&wait=15`);
+        if (response.status === 404) { log.ended = true; gameLogWrite(watch, log); break; }
+        if (!response.ok) { await new Promise(resolve => setTimeout(resolve, 3000)); continue; }
+        const data = await response.json();
+        log.host = Number(data.host) || log.host;
+        for (const entry of data.entries || []) if (entry.seq > seq) { log.entries.push(entry); seq = entry.seq; }
+        if (data.closed) log.ended = true;
+        gameLogWrite(watch, log);
+        if (data.closed) break;
+      } catch { await new Promise(resolve => setTimeout(resolve, 3000)); }
+    }
+    watchers.delete(watch);
+  })();
+}
+// The link a friend opens in a browser to watch the newest game of this user that is still going (the server's own address for spectators).
+function spectatorLink() {
+  for (const id of activeGames().reverse()) { const log = gameLogRead(id); if (log?.watch && !watchers.has(log.watch) && companion.url) return `${companion.url}/watch.html?id=${encodeURIComponent(log.watch)}`; }
+  return '';
+}
+async function copySpectatorLink() {
+  const link = spectatorLink(); if (!link) return;
+  try { await navigator.clipboard.writeText(link); showSystemDialog(t('watchLinkDone'), 'info', t('watchLink')); } catch { showSystemDialog(link, 'info', t('watchLink')); }
+}
+async function watchGames() {
+  if (!companion.url || !companion.token) { showSystemDialog(t('gameNoServer'), 'warning', t('games')); return; }
+  let list = [];
+  try { const response = await fetch(`${companion.url}/live?server=${encodeURIComponent(API)}`); if (response.ok) list = (await response.json()).games || []; } catch {}
+  let dialog = $('#watch-games-dialog');
+  if (!dialog) { dialog = document.createElement('dialog'); dialog.id = 'watch-games-dialog'; dialog.className = 'xp-dialog chat-sound-dialog game-invite-dialog'; document.body.append(dialog); }
+  const rows = list.map(item => `<button type="button" class="xp-button watch-row" data-watch="${esc(item.watch)}" data-game="${esc(item.game)}">${esc(t('watchRow', { game: gameName(item.game), n: item.players, m: Math.max(0, Math.floor((Date.now() / 1000 - Number(item.created)) / 60)) }))}</button>`).join('');
+  dialog.innerHTML = `<div class="dialog-title">${esc(t('watchTitle'))}</div><div class="chat-sound-body"><div class="watch-list" style="display:grid;gap:6px;margin-bottom:8px">${rows || `<p>${esc(t('watchEmpty'))}</p>`}</div>${rows ? `<p class="small">${esc(t('watchHint'))}</p>` : ''}<div class="chat-sound-actions"><button type="button" class="xp-button" data-do="close">${esc(t('watchClose'))}</button></div></div>`;
+  dialog.querySelector('[data-do="close"]').onclick = () => dialog.close();
+  dialog.querySelectorAll('.watch-row').forEach(button => button.onclick = async () => {
+    const { watch, game } = button.dataset; dialog.close();
+    if (!(window.nkHasAddon ? await window.nkHasAddon(game) : false)) { offerCatalog(); return; }
+    startWatcher(watch, game);
+    desktopControls?.openAddon?.(game, { session: watch, me: '-1', name: '', host: '0', hostName: '', chat: '' });
+  });
+  dialog.showModal();
+}
 window.addEventListener('storage', event => {
   if (event.key !== 'nk_game_out' || !event.newValue) return;
   let out; try { out = JSON.parse(event.newValue); } catch { return; }
   if (!/^[\w-]{6,40}$/.test(String(out.session || '')) || Date.now() - Number(out.at) > 60000) return;
+  if (watchers.has(out.session)) return;   // a spectator's window sends nothing
   const id = encodeURIComponent(out.session);
   if (out.cmd === 'sync') { syncGame(out.session); return; }
   if (out.cmd === 'end') { companionFetch('DELETE', `/games/${id}`); return; }
@@ -724,6 +796,7 @@ function dayLabel(date) {
 function appendMessage(message, mine, key = messageKey(message), pending = false, { incoming = false } = {}) {
   const sender = message.user || message.sender || userFor(message.user_id || message.sender_id) || { display_name: t('unknown') };
   const profileId = sender.id ? ` data-profile-id="${sender.id}"` : '';
+  if (isAi(sender) && askWaitingTimer) stopAskWaiting();
   const list = $('#messages'); list.querySelector('.messages-empty')?.remove();
   // Only follow the conversation when the reader is already at the bottom.
   const atBottom = list.scrollHeight - list.scrollTop - list.clientHeight < 80;
@@ -731,7 +804,7 @@ function appendMessage(message, mine, key = messageKey(message), pending = false
   const day = Number.isNaN(created.getTime()) ? '' : created.toDateString();
   const lastArticle = [...list.querySelectorAll('article')].pop();
   if (day && lastArticle?.dataset.day !== day) list.insertAdjacentHTML('beforeend', `<div class="day-separator"><span>${esc(dayLabel(created))}</span></div>`);
-  list.insertAdjacentHTML('beforeend', `<article class="message ${mine ? 'mine' : ''}" data-key="${esc(key)}" data-day="${esc(day)}" data-content="${esc(message.content)}"${pending ? ' data-pending="true"' : ''}><span class="avatar profile-trigger"${profileId}>${avatar(sender)}</span><div class="message-body"><div class="message-meta profile-trigger"${profileId}>${esc(displayName(sender))}<time>${formatTime(message.created_at)}</time>${mine && current?.kind === 'dm' ? '<span class="receipt"></span>' : ''}</div>${renderMessageContent(message.content)}<div class="reactions"></div></div></article>`);
+  list.insertAdjacentHTML('beforeend', `<article class="message ${mine ? 'mine' : ''}" data-key="${esc(key)}" data-day="${esc(day)}" data-content="${esc(message.content)}"${pending ? ' data-pending="true"' : ''}><span class="avatar profile-trigger"${profileId}>${avatar(sender)}</span><div class="message-body"><div class="message-meta profile-trigger"${profileId}>${esc(displayName(sender))}${botTag(sender)}<time>${formatTime(message.created_at)}</time>${mine && current?.kind === 'dm' ? '<span class="receipt"></span>' : ''}</div>${renderMessageContent(message.content)}<div class="reactions"></div></div></article>`);
   const added = list.lastElementChild; if (/^\d+$/.test(String(message.id ?? ''))) added.dataset.id = String(message.id); added.dataset.author = displayName(sender);
   window.chatExtras?.decorate(added);
   if (!incoming || atBottom || mine) { list.scrollTop = list.scrollHeight; hideNewMessages(); }
@@ -753,7 +826,7 @@ function renderConversationHeader() {
   const { kind, data } = current;
   const title = kind === 'room' ? `# ${data.name ?? ''}` : displayName(data); const seen = kind === 'dm' && !userOnline(data) ? lastSeenText(data.id) : ''; const subtitle = kind === 'room' ? t('memberCount', { count: data.member_count ?? 0 }) : seen || `@${data.username}`; const frame = kind === 'dm' ? avatarFrameAttributes(data) : '';
   const profileId = kind === 'dm' ? ` data-profile-id="${data.id}"` : '';
-  $('#conversation-header').innerHTML = `<span class="avatar${frame} ${kind === 'dm' ? 'profile-trigger' : ''}"${profileId}>${kind === 'room' ? '#' : avatar(data)}</span><span class="${kind === 'dm' ? 'profile-trigger' : ''}"${profileId}><h1>${esc(title)}</h1><small>${esc(subtitle)}</small></span><span class="header-actions">${kind === 'room' ? `<button class="call-button member-button" id="room-members" type="button" aria-label="${esc(t('members'))}" title="${esc(t('members'))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5C15 14.17 10.33 13 8 13zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg></button>` : ''}<button class="call-button" id="start-call" type="button" aria-label="${esc(t('startCall'))}" title="${esc(t('startCall'))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.46 15.46 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.32.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.24 1.02z"/></svg></button></span>`;
+  $('#conversation-header').innerHTML = `<span class="avatar${frame} ${kind === 'dm' ? 'profile-trigger' : ''}"${profileId}>${kind === 'room' ? '#' : avatar(data)}</span><span class="${kind === 'dm' ? 'profile-trigger' : ''}"${profileId}><h1>${esc(title)}${kind === 'dm' ? botTag(data) : ''}</h1><small>${esc(subtitle)}</small></span><span class="header-actions">${kind === 'room' ? `<button class="call-button member-button" id="room-members" type="button" aria-label="${esc(t('members'))}" title="${esc(t('members'))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5C15 14.17 10.33 13 8 13zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg></button>` : ''}<button class="call-button" id="start-call" type="button" aria-label="${esc(t('startCall'))}" title="${esc(t('startCall'))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.62 10.79a15.46 15.46 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.32.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.24 1.02z"/></svg></button></span>`;
 }
 async function openChat(kind, id, { force = false } = {}) {
   const data = kind === 'room' ? rooms.find(room => room.id === id) : users.find(user => user.id === id); if (!data) return;
@@ -790,6 +863,7 @@ async function refreshCurrentHistory() {
     if (!history.length) $('#messages').innerHTML = `<p class="messages-empty">${esc(t('noMessagesYet'))}</p>`;
     const last = history[history.length - 1]; if (last) markRead(chatKey(selected.kind, selected.data.id), last.id);
   } catch (error) {
+    if (current !== selected) return;
     $('#messages').innerHTML = '';
     const warning = /not a member|forbidden|access denied/i.test(String(error.message));
     showSystemDialog(error.message, error.status >= 500 ? 'critical' : warning ? 'warning' : 'error', t('loadMessages'), warning && selected.kind === 'room' ? { action: { type: 'join-room', roomId: selected.data.id }, actionLabel: t('join') } : {});
@@ -1563,8 +1637,11 @@ async function boot() {
   clearTimeout(bootRetry);
   const session = token;
   try {
-    setLoggedIn(await api('/api/me'));
+    const user = await api('/api/me');
+    if (token !== session) return;   // the session was switched while this request was in flight
+    setLoggedIn(user);
     await refresh();
+    if (token !== session) return;
     if (detachedChat) await openChat(detachedChat.kind, detachedChat.id);
   } catch (error) {
     disconnectSocket(); disconnectEventStream(); me = null;
@@ -1668,12 +1745,23 @@ document.querySelectorAll('.tab').forEach(button => button.onclick = () => { act
 $('#system-ok').onclick = () => $('#system-dialog').close(); $('#system-close').onclick = () => $('#system-dialog').close();
 $('#search').oninput = renderList;
 $('#refresh-chats').onclick = async () => { const button = $('#refresh-chats'); button.disabled = true; try { await refresh(); if (current?.kind === 'room') current.data = rooms.find(room => room.id === current.data.id) || current.data; } catch (error) { showSystemDialog(error.message, 'error', t('loadMessages')); } finally { button.disabled = false; } };
+// /ask <question> sends a question to the server's AI (@neko); it answers in 15-40 s as a normal message.
+let askWaitingTimer = 0;
+const askHint = (() => { const node = document.createElement('div'); node.id = 'ask-hint'; node.className = 'ask-hint'; node.hidden = true; $('#composer').before(node); return node; })();
+function updateAskHint(waiting = false) {
+  const value = $('#message-input').value;
+  const asking = /^\/ask(\s|$)/i.test(value) || (current?.kind === 'dm' && isAi(current.data) && value.trim());
+  askHint.textContent = waiting ? t('askWaiting') : asking ? t('askHint') : '';
+  askHint.hidden = !askHint.textContent;
+}
+function stopAskWaiting() { clearTimeout(askWaitingTimer); askWaitingTimer = 0; updateAskHint(); }
+$('#message-input').addEventListener('input', () => { if (!askWaitingTimer) updateAskHint(); });
 $('#composer').addEventListener('submit', async event => {
   event.preventDefault();
   const content = $('#message-input').value.trim();
   if (!content || !current) return;
   const submit = $('#send-message'); submit.disabled = true;
-  try { sendChatMessage(content); $('#message-input').value = ''; }
+  try { sendChatMessage(content); $('#message-input').value = ''; if (/^\/ask\s+\S/i.test(content) || (current.kind === 'dm' && isAi(current.data))) { clearTimeout(askWaitingTimer); askWaitingTimer = setTimeout(stopAskWaiting, 60000); updateAskHint(true); } else updateAskHint(); }
   catch (error) { showSystemDialog(error.message, 'error', t('sendMessage')); }
   finally { submit.disabled = false; }
 });
