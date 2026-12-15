@@ -15,9 +15,12 @@ html.nk-desktop, html.nk-desktop body { background: #5a7edc url(../assets/images
 
 /* ---- desktop icons ---------------------------------------------------------------------------------------------- */
 .xp-icons { position: absolute; left: 0; top: 0; bottom: 0; z-index: 0; display: flex; flex-flow: column wrap; align-content: flex-start; padding: 4px 2px; }
-.xp-icon { width: 75px; height: 75px; padding: 3px 0 0; border: 0; background: none; text-align: center; font: 11px Tahoma, Verdana, sans-serif; color: #fff; cursor: default; }
+.xp-icon { width: 75px; height: 75px; overflow: visible; padding: 3px 0 0; border: 0; background: none; text-align: center; font: 11px Tahoma, Verdana, sans-serif; color: #fff; cursor: default; }
 .xp-icon img { display: block; width: 32px; height: 32px; margin: 0 auto 2px; }
-.xp-icon span { display: inline-block; max-width: 74px; padding: 0 1px 1px; line-height: 13px; text-shadow: 1px 1px 1px #000; overflow-wrap: break-word; }
+.xp-icon span { display: -webkit-box; max-width: 74px; margin: 0 auto; padding: 0 1px 1px; line-height: 13px; text-shadow: 1px 1px 1px #000; overflow-wrap: break-word; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+/* like XP: a long name shows two lines with an ellipsis, all of it while the icon is selected */
+.xp-icon.selected { position: relative; z-index: 1; }
+.xp-icon.selected span { -webkit-line-clamp: unset; }
 .xp-icon:focus { outline: 0; }
 .xp-icon.selected img { filter: drop-shadow(0 0 0 #0b61ff) brightness(.65) sepia(1) hue-rotate(185deg) saturate(5); }
 .xp-icon.selected span { background: #0b61ff; text-shadow: none; }

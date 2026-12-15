@@ -551,8 +551,10 @@
           try {
             const info = await (await fetch(manifest)).json();
             if (Array.isArray(info.Platforms) && !info.Platforms.includes('web')) continue;
-            const icon = info.icon ? pack.files[`addon/${info.icon}`] : '';
-            found.push({ id: String(info.id || pack.id), name: info.name || pack.id, icon, desktop: true });
+            // 32 x 32 for the desktop and the Start menu (icon32), 16 x 16 for All Programs (icon).
+            const small = info.icon ? pack.files[`addon/${info.icon}`] : '';
+            const large = info.icon32 ? pack.files[`addon/${info.icon32}`] : '';
+            found.push({ id: String(info.id || pack.id), name: info.name || pack.id, icon: large || small, icon16: small || large, desktop: true });
           } catch {}
         }
         return found;
