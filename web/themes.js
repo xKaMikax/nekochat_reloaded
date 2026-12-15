@@ -793,7 +793,13 @@
   async function load() {
     activeDisplay = { ...activeDisplay, ...(readStored(DISPLAY_STATE_KEY) || {}) };
     // The XP desktop (web/desktop.js) is Luna, so its windows start in Luna too; a phone starts in Classic.
-    const saved = readStored(THEME_STATE_KEY) || { id: window.NKDesktop?.enabled ? 'Luna' : 'Classic' };
+    let saved = readStored(THEME_STATE_KEY) || { id: window.NKDesktop?.enabled ? 'Luna' : 'Classic' };
+    // The first start of the desktop: Classic saved before it came was the old default, not a choice; switch to Luna
+    // once. A theme chosen after this stays.
+    if (window.NKDesktop?.enabled && !readStored('nkweb.desktop')) {
+      writeStored('nkweb.desktop', { since: Date.now() });
+      if (saved.id === 'Classic') saved = { id: 'Luna' };
+    }
     try { await activateTheme(saved.id || 'Classic', saved.scheme || undefined); }
     catch { try { await activateTheme('Classic', 'classic'); } catch (error) { console.error('Theme activation failed:', error); } }
   }
