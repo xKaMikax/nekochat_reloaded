@@ -344,7 +344,9 @@
   }
 
   function notifyThemeChanged(theme) { allWindows().forEach(win => send(win, 'theme:changed', theme)); }
-  function notifyDisplayChanged(settings) { allWindows().forEach(win => send(win, 'display:changed', settings)); }
+  function notifyDisplayChanged(settings) { allWindows().forEach(win => send(win, 'display:changed', shownDisplay(settings))); }
+  // Inside the XP desktop a Windows logon would be a second Windows: Nekochat signs in like a messenger there.
+  function shownDisplay(settings = activeDisplay) { return clone(xpDesktop.enabled ? { ...settings, loginUi: 'messenger' } : settings); }
 
   // ---- window.windowControls (preload.js) ----------------------------------------------
   function controlsFor(win) {
@@ -410,10 +412,19 @@
       notifyMessage: message => native.notifyMessage(String(message?.sender || 'User'), String(message?.content || ''), String(message?.avatarUrl || '')),
       showSystemDialog: data => showSystemDialog(win, clone(data) || {}),
       systemAction: action => { if (!isDestroyed(win.parent)) send(win.parent, 'system:action', clone(action)); },
-      getDisplaySettings: () => Promise.resolve(clone(activeDisplay)),
+      getDisplaySettings: () => Promise.resolve(shownDisplay()),
+      // Signed in or not (nekochat.js): on the XP desktop the Nekochat window is a narrow messenger window until
+      // somebody signs in, then the size of the chats.
+      loginState: loggedIn => {
+        if (!xpDesktop.enabled || win !== mainWindow || win.element.classList.contains('maximized')) return;
+        const size = loggedIn ? { width: 807, height: 562 } : { width: 330, height: 560 };
+        if (win.width === size.width && win.height === size.height) return;
+        const area = desktop.getBoundingClientRect();
+        setBounds(win, { ...size, x: Math.max(0, Math.min(win.x + Math.round((win.width - size.width) / 2), area.width - size.width)), y: Math.max(0, Math.min(win.y, area.height - size.height)) });
+      },
       // getDisplayMedia shows the browser's own picker; nekochat.js checks for support.
       prepareDisplayCapture: () => Promise.resolve(true),
-      applyDisplaySettings: async settings => { activeDisplay = await invoke('display:apply', settings || {}); notifyDisplayChanged(activeDisplay); return clone(activeDisplay); },
+      applyDisplaySettings: async settings => { activeDisplay = await invoke('display:apply', settings || {}); notifyDisplayChanged(activeDisplay); return shownDisplay(); },
       onThemeChanged: on('theme:changed'),
       onSettingsTab: on('settings:show-tab'),
       onHelpTopic: on('help:topic'),
@@ -497,7 +508,7 @@
   Promise.all([invoke('theme:current'), invoke('display:current')]).catch(() => [null, activeDisplay]).then(([theme, display]) => {
     activeTheme = theme; activeDisplay = display || activeDisplay;
     mainWindow = createWindow({
-      url: 'assets/html/index.html', width: 807, height: 562, minWidth: 320, minHeight: 180, maximized: !xpDesktop.enabled, icon: 'assets/images/nekochat_icon.png',
+      url: 'assets/html/index.html', width: xpDesktop.enabled ? 330 : 807, height: xpDesktop.enabled ? 560 : 562, minWidth: 320, minHeight: 180, maximized: !xpDesktop.enabled, icon: 'assets/images/nekochat_icon.png',
       // Closing the main window hides it on PC (tray); on a phone it stays on screen. On the XP desktop it goes
       // to the tray too: its taskbar button disappears, the tray icon and the desktop icon bring it back.
       onClose: () => {
