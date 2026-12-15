@@ -1,0 +1,104 @@
+/* The Windows XP desktop of the web version on a computer (web/desktop.js): wallpaper, desktop icons, taskbar, Start
+   menu. Every picture is from the original files: Luna's luna.msstyles (Blue) and the XP ISO (tools/extract_desktop_art.py).
+   The sizing margins of the parts are the SizingMargins of luna.msstyles, drawn as nine-slices. */
+@font-face { font-family: 'XP Franklin Gothic'; src: url(desktop/framd.ttf); }
+@font-face { font-family: 'XP Franklin Gothic'; font-style: italic; src: url(desktop/framdit.ttf); }
+
+html.nk-desktop, html.nk-desktop body { background: #5a7edc url(../assets/images/Bliss.jpg) center / cover no-repeat; }
+.nk-desktop #desktop { bottom: 30px; }
+.nk-desktop .nk-tray { display: none !important; }
+
+/* nine-slice of a theme part (CSS order top right bottom left; luna.msstyles writes left, right, top, bottom): a pseudo element under the content, so the image never takes layout space */
+.xp-nine { position: relative; }
+.xp-nine > * { position: relative; z-index: 1; }
+.xp-nine::before { content: ''; position: absolute; inset: 0; z-index: 0; box-sizing: border-box; pointer-events: none; border-style: solid; border-width: var(--bw); border-image: var(--bi) var(--bs) fill stretch; }
+
+/* ---- desktop icons ---------------------------------------------------------------------------------------------- */
+.xp-icons { position: absolute; left: 0; top: 0; bottom: 0; z-index: 0; display: flex; flex-flow: column wrap; align-content: flex-start; padding: 4px 2px; }
+.xp-icon { width: 75px; height: 75px; padding: 3px 0 0; border: 0; background: none; text-align: center; font: 11px Tahoma, Verdana, sans-serif; color: #fff; cursor: default; }
+.xp-icon img { display: block; width: 32px; height: 32px; margin: 0 auto 2px; }
+.xp-icon span { display: inline-block; max-width: 74px; padding: 0 1px 1px; line-height: 13px; text-shadow: 1px 1px 1px #000; overflow-wrap: break-word; }
+.xp-icon:focus { outline: 0; }
+.xp-icon.selected img { filter: drop-shadow(0 0 0 #0b61ff) brightness(.65) sepia(1) hue-rotate(185deg) saturate(5); }
+.xp-icon.selected span { background: #0b61ff; text-shadow: none; }
+.xp-icon.selected:focus span { outline: 1px dotted #fff; }
+
+/* ---- taskbar ---------------------------------------------------------------------------------------------------- */
+.xp-taskbar { position: absolute; left: 0; right: 0; bottom: 0; z-index: 100000; display: flex; height: 30px; background: url(desktop/taskbar.png) 0 0 / auto 30px repeat-x; font: 11px Tahoma, Verdana, sans-serif; color: #fff; user-select: none; }
+.xp-start { position: relative; flex: none; width: 99px; height: 30px; padding: 0 0 0 36px; border: 0; background: url(desktop/start-0.png) 0 0 / 99px 30px no-repeat; color: #fff; font: italic 18px/30px 'XP Franklin Gothic', 'Franklin Gothic Medium', 'Trebuchet MS', sans-serif; text-align: left; text-shadow: 1px 1px 1px #454c10, 2px 2px 2px rgba(69, 76, 16, .6); cursor: default; }
+.xp-start::before { content: ''; position: absolute; left: 7px; top: 5px; width: 25px; height: 20px; background: url(desktop/flag.png) no-repeat; filter: drop-shadow(1px 1px 1px rgba(0, 0, 0, .35)); }
+.xp-start:hover { background-image: url(desktop/start-1.png); }
+.xp-start.open, .xp-start:active { background-image: url(desktop/start-2.png); }
+.xp-start:focus { outline: 0; }
+.xp-bands { flex: 1; display: flex; gap: 2px; min-width: 0; padding: 3px 4px 0 10px; }
+.xp-band { --bi: url(desktop/band-0.png); --bs: 15 5 8 17; --bw: 15px 5px 8px 17px; flex: 0 1 160px; display: flex; align-items: center; gap: 6px; min-width: 40px; height: 24px; padding: 0 8px 1px 8px; border: 0; background: none; color: #fff; font: 11px Tahoma, Verdana, sans-serif; text-align: left; cursor: default; }
+.xp-band:hover { --bi: url(desktop/band-1.png); }
+.xp-band.active { --bi: url(desktop/band-4.png); }
+.xp-band.active:hover { --bi: url(desktop/band-5.png); }
+.xp-band.flash { --bi: url(desktop/band-flash.png); --bs: 4 4 4 4; --bw: 4px; }
+.xp-band:focus { outline: 0; }
+.xp-band img { flex: none; width: 16px; height: 16px; }
+.xp-band span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.xp-band.active span { font-weight: bold; }
+.xp-tray { --bi: url(desktop/tray.png); --bs: 12 10 12 34; --bw: 12px 10px 12px 34px; flex: none; display: flex; align-items: center; gap: 4px; height: 30px; padding: 1px 12px 0 18px; }
+.xp-tray img { width: 16px; height: 16px; cursor: default; }
+.xp-tray .clock { margin-left: 6px; white-space: nowrap; }
+
+/* ---- Start menu ------------------------------------------------------------------------------------------------- */
+.xp-menu { position: absolute; left: 0; bottom: 30px; z-index: 100001; display: none; flex-direction: column; width: 380px; font: 11px Tahoma, Verdana, sans-serif; user-select: none; border-radius: 6px 6px 0 0; box-shadow: 2px 2px 4px rgba(0, 0, 0, .5); }
+.xp-menu.open { display: flex; }
+.xp-menu .user { --bi: url(desktop/user-pane.png); --bs: 62 60 0 59; --bw: 62px 60px 0 59px; display: flex; align-items: center; gap: 6px; height: 64px; padding: 0 6px 2px 6px; color: #fff; font: 14pt 'XP Franklin Gothic', 'Franklin Gothic Medium', 'Trebuchet MS', sans-serif; text-shadow: 2px 2px #0f3a8a; }
+.xp-menu .user .picture { --bi: url(desktop/user-picture.png); --bs: 6 10 10 6; --bw: 6px 10px 10px 6px; flex: none; width: 54px; height: 54px; padding: 4px; margin: 3px 2px 0 0; }
+.xp-menu .user .picture img { display: block; width: 46px; height: 46px; border-radius: 3px; }
+.xp-menu .user .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.xp-menu .columns { display: flex; min-height: 306px; }
+.xp-menu .left { --bi: url(desktop/programs.png); --bs: 3 153 0 2; --bw: 3px 153px 0 2px; width: 190px; display: flex; flex-direction: column; background: #fff; }
+.xp-menu .list { flex: 1; padding: 6px 4px 5px 5px; }
+.xp-menu .right { --bi: url(desktop/places.png); --bs: 3 7 1 172; --bw: 3px 7px 1px 172px; width: 190px; padding: 6px 4px 5px 4px; }
+.xp-item { display: flex; align-items: center; gap: 6px; width: 100%; min-height: 26px; padding: 2px 3px; border: 0; background: none; color: #000; font: 11px Tahoma, Verdana, sans-serif; text-align: left; cursor: default; }
+.xp-item img { flex: none; width: 32px; height: 32px; }
+.xp-item .text { min-width: 0; }
+.xp-item b { display: block; }
+.xp-item small { display: block; color: #808080; }
+.xp-item:hover, .xp-item:focus { background: #316ac5; color: #fff; outline: 0; }
+.xp-item:hover small, .xp-item:focus small { color: #fff; }
+.right .xp-item { min-height: 26px; color: #0a246a; }
+.right .xp-item img { width: 24px; height: 24px; }
+.right .xp-item.strong { font-weight: bold; }
+.right .xp-item:hover, .right .xp-item:focus { color: #fff; }
+.xp-menu .separator-left { height: 2px; margin: 4px 0; background: url(desktop/programs-separator.png) center / 100% 2px no-repeat; }
+.xp-menu .separator-right { height: 2px; margin: 4px 0; background: url(desktop/places-separator.png) center / 100% 2px no-repeat; }
+.xp-menu .more { --bi: url(desktop/more.png); --bs: 0 0 1 3; --bw: 0 0 1px 3px; display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%; height: 30px; padding: 0 0 2px 8px; border: 0; background: none; color: #000; font: bold 11px Tahoma, Verdana, sans-serif; cursor: default; }
+.xp-menu .more i { width: 16px; height: 24px; background: url(desktop/more-arrow.png) no-repeat; }
+.xp-menu .more:hover, .xp-menu .more.open { background: #316ac5; color: #fff; }
+.xp-menu .more:hover::before, .xp-menu .more.open::before { display: none; }
+.xp-menu .more:hover i, .xp-menu .more.open i { background-image: url(desktop/more-arrow-hot.png); }
+.xp-menu .bottom { --bi: url(desktop/logoff.png); --bs: 0 47 38 49; --bw: 0 47px 38px 49px; display: flex; align-items: center; justify-content: flex-end; gap: 4px; height: 40px; padding: 0 8px 2px; }
+.xp-menu .bottom button { display: flex; align-items: center; gap: 4px; height: 26px; padding: 0 6px 0 2px; border: 0; border-radius: 3px; background: none; color: #fff; font: 11px Tahoma, Verdana, sans-serif; cursor: default; }
+.xp-menu .bottom button img { width: 24px; height: 24px; }
+.xp-menu .bottom button:hover { background: rgba(255, 255, 255, .15); }
+
+/* while the Start menu is open: a clear layer over the windows (iframes) that closes it on a click */
+.xp-catcher { position: fixed; inset: 0 0 30px 0; z-index: 100000; }
+
+/* All Programs and its folders: the white flyouts with a blue edge */
+.xp-flyout { --bi: url(desktop/group.png); --bs: 3 5 4 6; --bw: 3px 5px 4px 6px; position: absolute; z-index: 100002; min-width: 180px; padding: 2px 3px 3px 3px; font: 11px Tahoma, Verdana, sans-serif; user-select: none; box-shadow: 2px 2px 3px rgba(0, 0, 0, .45); }
+.xp-flyout .row { position: relative; display: flex; align-items: center; gap: 6px; width: 100%; height: 22px; padding: 0 18px 0 6px; border: 0; background: none; color: #000; font: inherit; text-align: left; white-space: nowrap; cursor: default; }
+.xp-flyout .row img { width: 16px; height: 16px; }
+.xp-flyout .row.folder::after { content: ''; position: absolute; right: 6px; top: 7px; border: 4px solid transparent; border-left-color: currentColor; border-right: 0; }
+.xp-flyout .row:hover, .xp-flyout .row.open, .xp-flyout .row:focus { background: #316ac5; color: #fff; outline: 0; }
+.xp-flyout .empty { padding: 3px 18px 3px 28px; color: #808080; }
+
+/* ---- Turn off computer and the screen after it -------------------------------------------------------------------- */
+.xp-shade { position: fixed; inset: 0; z-index: 100010; background: rgba(0, 0, 0, .5); filter: grayscale(1); }
+.xp-turnoff { position: fixed; left: 50%; top: 50%; z-index: 100011; width: 314px; transform: translate(-50%, -50%); background: #5a7edc; font: 11px Tahoma, Verdana, sans-serif; box-shadow: 0 0 0 1px #000; }
+.xp-turnoff .head { display: flex; align-items: center; justify-content: space-between; height: 46px; padding: 0 10px 0 14px; background: #08246b; color: #fff; font: 15pt 'XP Franklin Gothic', 'Franklin Gothic Medium', 'Trebuchet MS', sans-serif; }
+.xp-turnoff .head img { width: 30px; height: 24px; }
+.xp-turnoff .choices { display: flex; justify-content: space-around; padding: 22px 10px 18px; background: linear-gradient(90deg, #7a9cdf, #5a7edc 50%, #7a9cdf); border-top: 2px solid #b4c8f4; border-bottom: 2px solid #4060c0; }
+.xp-turnoff .choices button { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 86px; border: 0; background: none; color: #fff; font: 11px Tahoma, Verdana, sans-serif; cursor: default; }
+.xp-turnoff .choices button img { width: 32px; height: 32px; border-radius: 4px; }
+.xp-turnoff .choices button:hover img { filter: brightness(1.2); box-shadow: 0 0 0 1px rgba(255, 255, 255, .5); }
+.xp-turnoff .choices button:disabled { opacity: .5; }
+.xp-turnoff .foot { display: flex; justify-content: flex-end; padding: 8px 10px; background: #08246b; }
+.xp-turnoff .foot button { min-width: 72px; height: 22px; border: 1px solid #003c74; border-radius: 3px; background: linear-gradient(#fff, #ecebe6 86%, #d6d0c5); font: 11px Tahoma, Verdana, sans-serif; }
+.xp-off { position: fixed; inset: 0; z-index: 100020; display: flex; align-items: center; justify-content: center; background: #000; color: #f0a030; font: 16px Tahoma, Verdana, sans-serif; cursor: pointer; }

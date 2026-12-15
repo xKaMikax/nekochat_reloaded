@@ -30,12 +30,14 @@
   const detachedChatWindows = new Map();
   const windows = new Set();
   let zIndex = 1;
+  // On a computer the windows stand on an XP desktop with a taskbar (web/desktop.js); on a phone they fill the screen.
+  const xpDesktop = window.NKDesktop || { enabled: false, changed() {}, unread() {}, attach() {} };
 
   const clone = value => value === undefined ? undefined : JSON.parse(JSON.stringify(value));
 
   // ---- windows -----------------------------------------------------------------------
-  function createWindow({ url, width, height, minWidth = 0, minHeight = 0, parent = null, maximized = false, onClose }) {
-    const win = { url, parent, minWidth, minHeight, listeners: new Map(), queue: [], loaded: false, destroyed: false, onClose, closingSilently: false };
+  function createWindow({ url, width, height, minWidth = 0, minHeight = 0, parent = null, maximized = false, onClose, icon }) {
+    const win = { url, parent, minWidth, minHeight, listeners: new Map(), queue: [], loaded: false, destroyed: false, onClose, closingSilently: false, icon };
     win.element = document.createElement('div');
     win.element.className = 'nk-window';
     win.frame = document.createElement('iframe');
@@ -52,6 +54,7 @@
       markFocus();
       // Electron's 'ready-to-show': deliver what was sent before the page was ready.
       win.queue.splice(0).forEach(([channel, data]) => send(win, channel, data));
+      xpDesktop.changed();
     });
     win.frame.src = url;
     focus(win);
@@ -80,9 +83,11 @@
     if (!win || win.destroyed) return;
     win.element.classList.remove('hidden');
     if (win.minimized) { win.minimized = false; win.element.style.display = ''; renderTray(); }
+    win.trayHidden = false;
     win.element.style.zIndex = String(++zIndex);
     focusedWindow = win;
     markFocus();
+    xpDesktop.changed();
   }
   // Like Electron's focus/blur on PC: the other windows get the inactive frame (xp-inactive).
   function markFocus() {
@@ -108,11 +113,12 @@
   }
   function minimizeWindow(win) {
     if (isDestroyed(win)) return;
-    if (win === mainWindow) { native.moveToBack(); return; }
+    if (win === mainWindow && !xpDesktop.enabled) { native.moveToBack(); return; }
     win.minimized = true; win.element.style.display = 'none';
     const next = [...windows].reverse().find(item => !item.minimized && !item.destroyed);
-    if (next) focus(next);
+    if (next) focus(next); else { focusedWindow = null; markFocus(); }
     renderTray();
+    xpDesktop.changed();
   }
   function isDestroyed(win) { return !win || win.destroyed; }
 
@@ -138,6 +144,8 @@
     win.onClosed?.();
     renderTray();
     win.element.remove();
+    if (focusedWindow === win) focusedWindow = null;
+    xpDesktop.changed();
   }
 
   // ---- window openers (main.js) ------------------------------------------------------
@@ -199,7 +207,7 @@
     const html = fill(await (await fetch(own[entryName])).text()).replace(/<head>/i, `<head><script>window.NK_ADDON = ${JSON.stringify({ id: key, files: urls }).replace(/</g, '\\u003c')};</script>`);
     const search = new URLSearchParams(Object.entries(query || {}).filter(([name, value]) => /^\w+$/.test(name) && typeof value === 'string' && value.length < 300)).toString();
     const size = info.window || {};
-    const win = createWindow({ url: `${URL.createObjectURL(new Blob([html], { type: 'text/html' }))}${search ? `#${search}` : ''}`, width: size.width || 640, height: size.height || 480, minWidth: size.minWidth || 200, minHeight: size.minHeight || 150, parent: owner });
+    const win = createWindow({ url: `${URL.createObjectURL(new Blob([html], { type: 'text/html' }))}${search ? `#${search}` : ''}`, width: size.width || 640, height: size.height || 480, minWidth: size.minWidth || 200, minHeight: size.minHeight || 150, parent: owner, icon: info.icon ? own[String(info.icon)] : undefined });
     addonWindows.set(key, win);
     win.onClosed = () => { if (addonWindows.get(key) === win) addonWindows.delete(key); };
     return true;
@@ -398,7 +406,7 @@
         return result;
       },
       // Unread messages in the tab title and on the installed app's icon.
-      setUnreadCount: count => { const n = Math.max(0, Number(count) || 0); document.title = n ? `(${n}) Nekochat Reloaded` : 'Nekochat Reloaded'; try { n ? navigator.setAppBadge?.(n) : navigator.clearAppBadge?.(); } catch {} },
+      setUnreadCount: count => { const n = Math.max(0, Number(count) || 0); document.title = n ? `(${n}) Nekochat Reloaded` : 'Nekochat Reloaded'; try { n ? navigator.setAppBadge?.(n) : navigator.clearAppBadge?.(); } catch {} xpDesktop.unread(n); },
       notifyMessage: message => native.notifyMessage(String(message?.sender || 'User'), String(message?.content || ''), String(message?.avatarUrl || '')),
       showSystemDialog: data => showSystemDialog(win, clone(data) || {}),
       systemAction: action => { if (!isDestroyed(win.parent)) send(win.parent, 'system:action', clone(action)); },
@@ -489,10 +497,53 @@
   Promise.all([invoke('theme:current'), invoke('display:current')]).catch(() => [null, activeDisplay]).then(([theme, display]) => {
     activeTheme = theme; activeDisplay = display || activeDisplay;
     mainWindow = createWindow({
-      url: 'assets/html/index.html', width: 807, height: 562, minWidth: 320, minHeight: 180, maximized: true,
-      // Closing the main window hides it on PC (tray); on a phone it stays on screen.
-      onClose: () => { native.moveToBack(); return false; },
+      url: 'assets/html/index.html', width: 807, height: 562, minWidth: 320, minHeight: 180, maximized: !xpDesktop.enabled, icon: 'assets/images/nekochat_icon.png',
+      // Closing the main window hides it on PC (tray); on a phone it stays on screen. On the XP desktop it goes
+      // to the tray too: its taskbar button disappears, the tray icon and the desktop icon bring it back.
+      onClose: () => {
+        if (xpDesktop.enabled) { minimizeWindow(mainWindow); mainWindow.trayHidden = true; xpDesktop.changed(); } else native.moveToBack();
+        return false;
+      },
     });
     mainWindow.onClosed = () => { mainWindow = null; };
+    if (xpDesktop.enabled) xpDesktop.attach(desktopApi());
   });
+
+  // What the XP desktop (web/desktop.js) may do: the same windows the client opens from its menus.
+  function desktopApi() {
+    return {
+      language: () => activeDisplay.language,
+      windows: allWindows,
+      focused: () => focusedWindow,
+      main: () => mainWindow,
+      focus,
+      minimize: minimizeWindow,
+      showMain: () => focus(mainWindow),
+      openCatalog: () => openThemeBrowser(null),
+      openControlPanel: () => openControlPanel(null),
+      openDisplay: () => openThemeSettings(null),
+      openHelp: () => openHelp(null),
+      openAbout: () => openAbout(null, 'nekochat'),
+      openAddon: id => openAddon(null, id),
+      // Log Off signs out of Nekochat (the session stays among the saved ones), like the client's own Log Off.
+      logOff: () => {
+        try { mainWindow.frame.contentDocument.querySelector('#app-host')?.contentWindow?.leaveAccount?.(false); } catch {}
+        focus(mainWindow);
+      },
+      // Installed add-ons for the desktop icons and the Start menu: id, name, icon.
+      addons: async () => {
+        const found = [];
+        for (const pack of await invoke('pack:list').catch(() => [])) {
+          const manifest = pack.files?.['addon/addon.json']; if (!manifest) continue;
+          try {
+            const info = await (await fetch(manifest)).json();
+            if (Array.isArray(info.Platforms) && !info.Platforms.includes('web')) continue;
+            const icon = info.icon ? pack.files[`addon/${info.icon}`] : '';
+            found.push({ id: String(info.id || pack.id), name: info.name || pack.id, icon, desktop: true });
+          } catch {}
+        }
+        return found;
+      },
+    };
+  }
 })();

@@ -1,8 +1,8 @@
 // Service worker: lets the installed app start offline and shows notifications.
 // App files are fetched from the network first (so updates arrive right away) and fall back
 // to the cached copy offline. The chat server and other origins are never cached.
-const CACHE = 'nekochat-web-v1';
-const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'web/host.css', 'web/host.js', 'web/native.js', 'web/themes.js', 'web/aero-css.js', 'icons/icon-192.png'];
+const CACHE = 'nekochat-web-v2';
+const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'web/host.css', 'web/host.js', 'web/desktop.css', 'web/desktop.js', 'web/native.js', 'web/themes.js', 'web/aero-css.js', 'icons/icon-192.png'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));
