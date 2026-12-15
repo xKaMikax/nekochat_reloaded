@@ -135,7 +135,7 @@ pre.desc { white-space: pre-wrap; background-color: #ffffe1; border: 1px solid #
   .card .pic img { max-height: 106px; }
   .foot img { margin: 2px; }
 }
-.box .body .tile { display: inline-block; padding: 14px 40px; }
+.box .body .tile { display: inline-block; padding: 12px 24px 12px 54px; }
 
 
 /* watching a game */
