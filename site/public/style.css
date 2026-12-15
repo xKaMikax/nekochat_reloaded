@@ -35,7 +35,7 @@ h3 { font-family: 'Trebuchet MS', Tahoma, Arial, sans-serif; font-size: 15px; co
 .nav a.i-sound { background-image: url(/img/xp/i-sound.png); }
 .pane .body { padding: 9px 10px; border: 1px solid #ffffff; border-top: 0; background-color: #d6dff7; }
 .pane-main .body { background-color: #eff3ff; }
-.nav a { display: block; margin: 0 0 6px 0; padding: 1px 0 1px 22px; background: 0 2px / 16px 16px no-repeat; color: #215dc6; font: 11px Tahoma, Arial, sans-serif; text-decoration: none; }
+.nav a { display: block; min-height: 18px; margin: 0 0 5px 0; padding: 1px 0 1px 22px; line-height: 18px !important; background: 0 2px / 16px 16px no-repeat; color: #215dc6; font: 11px Tahoma, Arial, sans-serif; text-decoration: none; }
 .nav a:last-child { margin-bottom: 0; }
 .nav a:hover { color: #428eff; text-decoration: underline; }
 .nav a.here { color: #000000; font-weight: bold; }
