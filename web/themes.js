@@ -792,7 +792,8 @@
   }
   async function load() {
     activeDisplay = { ...activeDisplay, ...(readStored(DISPLAY_STATE_KEY) || {}) };
-    const saved = readStored(THEME_STATE_KEY) || { id: 'Classic' };
+    // The XP desktop (web/desktop.js) is Luna, so its windows start in Luna too; a phone starts in Classic.
+    const saved = readStored(THEME_STATE_KEY) || { id: window.NKDesktop?.enabled ? 'Luna' : 'Classic' };
     try { await activateTheme(saved.id || 'Classic', saved.scheme || undefined); }
     catch { try { await activateTheme('Classic', 'classic'); } catch (error) { console.error('Theme activation failed:', error); } }
   }
