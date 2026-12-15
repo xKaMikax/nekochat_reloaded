@@ -353,8 +353,8 @@ def page(lang, name):
     t = T[lang]
     here = t["dir"]
     nav = "".join(
-        (f'<a href="/{here}{p}.html"{" class=\"here\"" if p == name else ""}>{t["nav"][p]}</a>' if p != "index" else
-         f'<a href="/{here}"{" class=\"here\"" if p == name else ""}>{t["nav"][p]}</a>')
+        (f'<a href="/{here}{p}.html" class="i-{p}{" here" if p == name else ""}">{t["nav"][p]}</a>' if p != "index" else
+         f'<a href="/{here}" class="i-home{" here" if p == name else ""}">{t["nav"][p]}</a>')
         for p in ORDER)
     other_url = ("/" if lang == "ru" else "/ru/") + ("" if name == "index" else f"{name}.html") + (" " if False else "")
     now = datetime.date.today().strftime("%d %B %Y") if lang == "en" else datetime.date.today().strftime("%d.%m.%Y")
@@ -384,16 +384,16 @@ def page(lang, name):
 <td class="nav" valign="top">
 <div class="pane pane-main"><div class="head"><img src="/img/xp/neko-32.png" width="32" height="32" alt="">{t['menu']}</div><div class="body">
 {nav}
-<a href="{WEB}" class="special">{t['webclient']}</a>
+<a href="{WEB}" class="special i-web">{t['webclient']}</a>
 </div></div>
 <div class="pane"><div class="head">{t['search']}</div><div class="body">
 <form action="/{here}catalog.html" method="get"><input type="text" name="q" size="12"> <input type="submit" value="{t['go']}"></form>
 </div></div>
 <div class="pane"><div class="head">{t['language']}</div><div class="body">
-<a href="{other_url}">{t['other_name']}</a>
+<a href="{other_url}" class="i-lang">{t['other_name']}</a>
 </div></div>
 <div class="pane"><div class="head">{t['sound']}</div><div class="body">
-<a href="#" id="xp-sound" data-on="{t['soundon']}" data-off="{t['soundoff']}">{t['soundoff']}</a>
+<a href="#" id="xp-sound" class="i-sound" data-on="{t['soundon']}" data-off="{t['soundoff']}">{t['soundoff']}</a>
 </div></div>
 </td>
 <td class="main" valign="top">

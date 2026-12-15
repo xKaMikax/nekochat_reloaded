@@ -17,12 +17,25 @@ h3 { font-family: 'Trebuchet MS', Tahoma, Arial, sans-serif; font-size: 15px; co
 /* the menu: Explorer's task pane */
 .nav { width: 214px; padding: 12px; background: linear-gradient(#7ba2e7, #6375d6); }
 .pane { margin-bottom: 14px; }
+.pane-main { margin-top: 6px; }
 .pane .head { position: relative; height: 25px; line-height: 25px; padding: 0 0 0 12px; background: url(/img/xp/header.png) 0 0 / 100% 100% no-repeat; color: #215dc6; font: bold 11px Tahoma, Arial, sans-serif; }
 .pane-main .head { padding-left: 42px; background-image: url(/img/xp/header-main.png); color: #ffffff; }
-.pane-main .head img { position: absolute; left: 4px; top: -9px; }
+.pane-main .head img { position: absolute; left: 5px; top: -4px; width: 30px; height: 30px; }
+.nav a.i-home { background-image: url(/img/xp/i-home.png); }
+.nav a.i-features { background-image: url(/img/xp/i-features.png); }
+.nav a.i-download { background-image: url(/img/xp/i-download.png); }
+.nav a.i-news { background-image: url(/img/xp/i-news.png); }
+.nav a.i-catalog { background-image: url(/img/xp/i-catalog.png); }
+.nav a.i-games { background-image: url(/img/xp/i-games.png); }
+.nav a.i-guestbook { background-image: url(/img/xp/i-guestbook.png); }
+.nav a.i-help { background-image: url(/img/xp/i-help.png); }
+.nav a.i-about { background-image: url(/img/xp/i-about.png); }
+.nav a.i-web { background-image: url(/img/xp/i-web.png); }
+.nav a.i-lang { background-image: url(/img/xp/i-lang.png); }
+.nav a.i-sound { background-image: url(/img/xp/i-sound.png); }
 .pane .body { padding: 9px 10px; border: 1px solid #ffffff; border-top: 0; background-color: #d6dff7; }
 .pane-main .body { background-color: #eff3ff; }
-.nav a { display: block; margin: 0 0 5px 0; padding: 1px 0 1px 20px; background: url(/img/xp/task-bullet.png) 0 3px no-repeat; color: #215dc6; font: 11px Tahoma, Arial, sans-serif; text-decoration: none; }
+.nav a { display: block; margin: 0 0 6px 0; padding: 1px 0 1px 22px; background: 0 2px / 16px 16px no-repeat; color: #215dc6; font: 11px Tahoma, Arial, sans-serif; text-decoration: none; }
 .nav a:last-child { margin-bottom: 0; }
 .nav a:hover { color: #428eff; text-decoration: underline; }
 .nav a.here { color: #000000; font-weight: bold; }
@@ -52,7 +65,7 @@ table.data { border-collapse: collapse; width: 100%; margin: 8px 0; border: 1px 
 table.data th { background: linear-gradient(#ffffff, #f3f2ec 70%, #ebeadb); color: #000000; font-weight: normal; text-align: left; padding: 4px 8px; border-right: 1px solid #d6d2c2; border-bottom: 3px solid #e2decd; }
 table.data td { border: 0; border-bottom: 1px solid #f0f0f0; padding: 4px 8px; background-color: #ffffff; }
 table.data tr.alt td { background-color: #f5f8ff; }
-ul.arrows { list-style-image: url(/img/xp/task-bullet.png); margin-top: 4px; }
+ul.arrows { list-style-image: url(/img/bullet-blue.gif); margin-top: 4px; }
 .shot { border: 0; border-radius: 6px 6px 0 0; box-shadow: 0 0 0 1px #0831d9, 3px 5px 12px rgba(0, 0, 0, .35); max-width: 100%; height: auto; }
 .counter { vertical-align: middle; }
 .hero { width: 100%; }
