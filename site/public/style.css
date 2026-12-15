@@ -125,7 +125,8 @@ pre.desc { white-space: pre-wrap; background-color: #ffffe1; border: 1px solid #
   .tile { margin-bottom: 8px; }
   .shot, img[src$="screenshot.png"] { max-width: 100%; height: auto; }
   table.data { font-size: 13px; }
-  table.data td, table.data th { padding: 4px; overflow-wrap: break-word; }
+  table.data { table-layout: fixed; }
+  table.data td, table.data th { padding: 4px; overflow-wrap: anywhere; }
   img[src$="rainbow.gif"] { width: 100%; height: 4px; }
   img { max-width: 100%; }
   h1 { font-size: 20px; }
@@ -138,19 +139,20 @@ pre.desc { white-space: pre-wrap; background-color: #ffffe1; border: 1px solid #
 .box .body .tile { display: inline-block; padding: 12px 24px 12px 54px; }
 
 /* the download page: a button for every system, the visitor's own one marked */
-.oses { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
-.os { position: relative; display: flex; flex-direction: column; }
-.os .os-main { flex: 1; display: block; padding: 50px 8px 10px 8px; text-align: center; background: url(/img/xp/os-windows.png) center 12px no-repeat, linear-gradient(#ffffff, #f4f3ee 60%, #e4e1d5); border: 1px solid #003c74; border-radius: 4px; box-shadow: inset 0 -1px 0 #d6d0c5; color: #003399; text-decoration: none; }
-.os .os-main:hover { box-shadow: inset 0 0 0 2px #f8b33a, inset 0 -1px 0 #d6d0c5; }
-.os .os-main b { display: block; font: bold 14px Tahoma, sans-serif; }
-.os .os-main span { display: block; margin-top: 3px; color: #404040; font-size: 11px; line-height: 1.4em; overflow-wrap: anywhere; }
-.os-linux .os-main { background-image: url(/img/xp/os-linux.png), linear-gradient(#ffffff, #f4f3ee 60%, #e4e1d5); }
-.os-android .os-main { background-image: url(/img/xp/os-android.png), linear-gradient(#ffffff, #f4f3ee 60%, #e4e1d5); }
-.os-ios .os-main { background-image: url(/img/xp/os-ios.png), linear-gradient(#ffffff, #f4f3ee 60%, #e4e1d5); }
-.os-web .os-main { background-image: url(/img/xp/network.png), linear-gradient(#ffffff, #f4f3ee 60%, #e4e1d5); }
-.os.mine .os-main { border: 2px solid #f4a63a; }
-.os em { position: absolute; top: 5px; right: 5px; padding: 0 6px; border-radius: 2px; background: #f4a63a; color: #ffffff; font: bold 10px Tahoma, sans-serif; font-style: normal; }
-.os .also { margin-top: 4px; font-size: 11px; text-align: center; }
+.oses { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 8px; }
+.os { position: relative; display: flex; flex-direction: column; background: linear-gradient(#ffffff, #f4f3ee 60%, #e4e1d5); border: 1px solid #003c74; border-radius: 4px; box-shadow: inset 0 -1px 0 #d6d0c5; }
+.os:hover { box-shadow: inset 0 0 0 2px #f8b33a, inset 0 -1px 0 #d6d0c5; }
+.os.mine { border-color: #e08a1e; box-shadow: inset 0 0 0 1px #f4a63a; }
+.os .os-main { flex: 1; display: block; padding: 14px 8px 8px 8px; text-align: center; color: #003399; text-decoration: none; }
+.os .os-main i { display: block; width: 32px; height: 32px; margin: 0 auto 8px auto; background: url(/img/xp/os-windows.png) center no-repeat; }
+.os-linux .os-main i { background-image: url(/img/xp/os-linux.png); }
+.os-android .os-main i { background-image: url(/img/xp/os-android.png); }
+.os-ios .os-main i { background-image: url(/img/xp/os-ios.png); }
+.os-web .os-main i { background-image: url(/img/xp/network.png); }
+.os .os-main b { display: block; font: bold 14px Tahoma, sans-serif; white-space: nowrap; }
+.os .os-main span { display: block; margin-top: 4px; color: #505050; font-size: 11px; line-height: 1.4em; }
+.os .os-foot { min-height: 16px; padding: 5px 6px 6px 6px; border-top: 1px solid #d6d2c2; font-size: 11px; line-height: 16px; text-align: center; }
+.os em { position: absolute; top: -1px; left: 50%; transform: translateX(-50%); padding: 0 6px; border-radius: 0 0 3px 3px; background: #f4a63a; color: #ffffff; font: bold 10px/14px Tahoma, sans-serif; font-style: normal; white-space: nowrap; }
 
 
 /* watching a game */
