@@ -11,7 +11,7 @@ const words = {
     home:'Главная', installItems:'Установить ({n})', byType:'Выбор по типу', byAuthor2:'Выбор по автору', options:'Параметры', history:'История установки', sortBy:'Сортировка:', sortDate:'По дате добавления', sortName:'По имени', sortAuthor:'По автору', allTypes:'Все элементы',
     welcome:'Добро пожаловать', welcomeTo:'в Обновление Nekochat Reloaded', keepUp:'Пополните свой Nekochat Reloaded', homeIntro:'Посмотрите, что нового: обновления приложения, темы, курсоры, звуки, значки, обои для чата, помощники и дополнения (игры, Редактор тем).', express:'Экспресс', expressText:'Показать самое новое (рекомендуется)', custom:'Выборочно', customText:'Выбрать из тем, курсоров, звуков, значков, обоев, помощников и дополнений', privacy:'Вопросы о конфиденциальности?', privacyText:'При просмотре каталога приложение только загружает список с GitHub. Сведения о вашем компьютере не отправляются.',
     boxInstalled:'Установлено: {n}', boxInstalledText:'На этом компьютере установлено элементов каталога: {n}.', boxHistory:'Открыть историю установки.', clientAvailable:'Доступно обновление приложения: {name}', installNow:'Установить сейчас', news:'Новинки',
-    customize:'Настройте результаты', selectTitle:'Выберите: {type}', selectIntro:'Отметьте то, что хотите установить, и выберите «Просмотреть и установить».', reviewLink:'Просмотреть и установить', total:'Всего: {n}', totalSize:'Всего: {n}, {size}', sizeLabel:'Размер загрузки:', sizeTotal:'Размер загрузки (всего): {size}', clearAll:'Снять все', selectAll:'Выбрать все', installedMark:'установлено', added:'Добавлено:', version:'Версия:', type:'Тип:', noDescription:'Описание пока не добавлено.',
+    updateTo:'обновление до {v}', customize:'Настройте результаты', selectTitle:'Выберите: {type}', selectIntro:'Отметьте то, что хотите установить, и выберите «Просмотреть и установить».', reviewLink:'Просмотреть и установить', total:'Всего: {n}', totalSize:'Всего: {n}, {size}', sizeLabel:'Размер загрузки:', sizeTotal:'Размер загрузки (всего): {size}', clearAll:'Снять все', selectAll:'Выбрать все', installedMark:'установлено', added:'Добавлено:', version:'Версия:', type:'Тип:', noDescription:'Описание пока не добавлено.',
     reviewTitle:'Просмотр и установка', installBtn:'Установить', noneSelected:'Ничего не отмечено. Вернитесь к списку и отметьте нужное.', reviewNote:'Проверьте список и нажмите «Установить».',
     yourResults:'Ваши результаты', resultsTitle:'Итоги установки', restartTitle:'Перезапустите, чтобы завершить установку', restartText:'Приложение не будет обновлено, пока вы его не перезапустите. Сохраните открытые черновики и перезапустите сейчас.', restartNow:'Перезапустить сейчас', moreAvailable:'Доступны ещё элементы', moreAvailableText:'Загляните в каталог и установите то, что вам нужно.', summary:'Сводка установки', successful:'Успешно:', failed:'Ошибки:', remaining:'Осталось:', successfulItems:'Успешно установлено', failedItems:'Не удалось установить', historyTitle:'История установки', historyHeading:'Просмотр истории установки', colName:'Название', colType:'Тип', colStatus:'Состояние', historyIntro:'Установленные на этом компьютере темы и элементы каталога. Luna и Classic встроены в клиент.',
   },
@@ -19,7 +19,7 @@ const words = {
     home:'Update Home', installItems:'Install Items ({n})', byType:'Select by Type', byAuthor2:'Select by Author', options:'Options', history:'Review your update history', sortBy:'Sort by:', sortDate:'Date added', sortName:'Name', sortAuthor:'Author', allTypes:'All items',
     welcome:'Welcome', welcomeTo:'to Nekochat Reloaded Update', keepUp:'Keep your Nekochat Reloaded up to date', homeIntro:'Check what is new: app updates, themes, cursors, sounds, icons, chat wallpapers, assistants and add-ons (games, the Theme Editor).', express:'Express', expressText:'Get the newest items (recommended)', custom:'Custom', customText:'Select from themes, cursors, sounds, icons, wallpapers, assistants and add-ons', privacy:'Concerned about privacy?', privacyText:'When you browse the catalog, the app only downloads the list from GitHub. Nothing about your computer is sent.',
     boxInstalled:'Installed items: {n}', boxInstalledText:'Catalog items installed on this computer: {n}.', boxHistory:'View your update history.', clientAvailable:'An update for the app is available: {name}', installNow:'Install now', news:'News',
-    customize:'Customize your results', selectTitle:'Select {type}', selectIntro:'Check what you want to install, then choose Review and install items.', reviewLink:'Review and install items', total:'Total: {n} items', totalSize:'Total: {n} items, {size}', sizeLabel:'Download size:', sizeTotal:'Download size (total): {size}', clearAll:'Clear All', selectAll:'Select All', installedMark:'installed', added:'Added:', version:'Version:', type:'Type:', noDescription:'No description has been added yet.',
+    updateTo:'update to {v}', customize:'Customize your results', selectTitle:'Select {type}', selectIntro:'Check what you want to install, then choose Review and install items.', reviewLink:'Review and install items', total:'Total: {n} items', totalSize:'Total: {n} items, {size}', sizeLabel:'Download size:', sizeTotal:'Download size (total): {size}', clearAll:'Clear All', selectAll:'Select All', installedMark:'installed', added:'Added:', version:'Version:', type:'Type:', noDescription:'No description has been added yet.',
     reviewTitle:'Review and Install Items', installBtn:'Install Items', noneSelected:'Nothing is selected. Go back to the list and check what you need.', reviewNote:'Check the list and choose Install Items.',
     yourResults:'Your results', resultsTitle:'Review Your Installation Results', restartTitle:'Restart now to finish installing updates', restartText:'Nekochat Reloaded will not be up to date until you restart it. Please save any unsent messages and restart now.', restartNow:'Restart now', moreAvailable:'More items are available', moreAvailableText:'Look through the catalog and install what you need.', summary:'Installation Summary', successful:'Successful:', failed:'Failed:', remaining:'Remaining:', successfulItems:'Successful Items', failedItems:'Failed Items', historyTitle:'Update History', historyHeading:'Review Your Update History', colName:'Name', colType:'Type', colStatus:'Status', historyIntro:'Themes and catalog items installed on this computer. Luna and Classic are built into the client.',
   },
@@ -41,7 +41,14 @@ const plainDescription = value => String(value || '').replace(/^#+\s*/gm, '').re
 const itemName = item => String(item.displayName || item.name || item.id);
 const itemAuthor = item => (item.author && item.author !== 'Unknown' ? item.author : '');
 const isInstalled = item => item.kind === 'pack' ? state.installedPacks.some(pack => pack.catalogId === item.id) : state.installedThemes.some(theme => theme.catalogId === item.id);
-const available = () => state.items.filter(item => !isInstalled(item));
+// An installed add-on whose catalog entry has a newer version shows again, as an update (installing it replaces the files).
+const packVersions = new Map();   // catalog id -> the version in the installed addon/addon.json
+const hasUpdate = item => {
+  if (item.kind !== 'pack' || !isInstalled(item)) return false;
+  const installed = versionParts(packVersions.get(item.id)), offered = versionParts(item.version);
+  return Boolean(installed && offered && compareVersions(offered, installed) > 0);
+};
+const available = () => state.items.filter(item => !isInstalled(item) || hasUpdate(item));
 
 // ---- data ------------------------------------------------------------------------------------
 async function loadCatalog() {
@@ -50,9 +57,13 @@ async function loadCatalog() {
   // Newest first by the catalog's "Added" date; entries without one keep their order (appended = newer).
   state.items = [...themes.filter(theme => !['luna', 'classic'].includes(String(theme.id).toLowerCase())).map(theme => ({ ...theme, kind: 'theme', type: 'theme' })), ...catalogPacks.map(pack => ({ ...pack, kind: 'pack' }))].map((item, position) => ({ ...item, position })).filter(fitsPlatform);
   state.installedThemes = installedThemes; state.installedPacks = installedPacks; state.loaded = true;
+  packVersions.clear();
+  const addons = await window.nkAddons?.(true).catch(() => []) || [];
+  for (const pack of installedPacks) { const addon = addons.find(entry => entry.packId === pack.id); if (pack.catalogId && addon?.version) packVersions.set(pack.catalogId, addon.version); }
+  for (const item of state.items) if (hasUpdate(item)) item.sortFirst = true;
   updateInfo = await controls.getUpdateInfo?.().catch(() => null);
   const client = await findClientUpdate(); if (client) state.items.unshift(client);
-  for (const id of [...state.selected]) if (!state.items.some(item => item.id === id) || isInstalled(state.items.find(item => item.id === id))) state.selected.delete(id);
+  for (const id of [...state.selected]) { const item = state.items.find(entry => entry.id === id); if (!item || (isInstalled(item) && !hasUpdate(item))) state.selected.delete(id); }
 }
 // ---- client updates: a newer release on GitHub is the first item of the list --------------------
 function versionParts(text) {
@@ -140,7 +151,7 @@ const strip = (title, sub = '') => `<div class="wu-strip"><div class="wu-strip-t
 const rowHTML = (item, open = false) => {
   const checked = state.selected.has(item.id), expanded = open || state.expanded.has(item.id);
   const preview = item.previewUrl ? `<img class="wu-thumb" src="${esc(item.previewUrl)}" alt="" onerror="this.remove()">` : '';
-  return `<div class="wu-row" data-id="${esc(item.id)}"><label class="wu-checkline"><input type="checkbox" class="wu-check" data-id="${esc(item.id)}"${checked ? ' checked' : ''}></label><button type="button" class="wu-plus" data-expand="${esc(item.id)}" aria-label="+">${expanded ? '−' : '+'}</button><a href="#" class="wu-name" data-expand="${esc(item.id)}">${esc(itemName(item))}</a><span class="wu-by">${itemAuthor(item) ? `(${esc(itemAuthor(item))})` : ''}</span>
+  return `<div class="wu-row" data-id="${esc(item.id)}"><label class="wu-checkline"><input type="checkbox" class="wu-check" data-id="${esc(item.id)}"${checked ? ' checked' : ''}></label><button type="button" class="wu-plus" data-expand="${esc(item.id)}" aria-label="+">${expanded ? '−' : '+'}</button><a href="#" class="wu-name" data-expand="${esc(item.id)}">${esc(itemName(item))}</a>${hasUpdate(item) ? ` <span class="wu-update">${esc(fill(t('updateTo'), { v: item.version }))}</span>` : ''}<span class="wu-by">${itemAuthor(item) ? `(${esc(itemAuthor(item))})` : ''}</span>
     <div class="wu-detail"${expanded ? '' : ' hidden'}>${preview}<div class="wu-detail-text"><p data-desc="${esc(item.id)}">${esc(descriptions.get(item.id) ?? '…')}</p><p class="wu-meta" data-size="${esc(item.id)}"></p><p class="wu-meta">${esc(t('type'))} ${esc(t('types')[item.type] || item.type)}${item.version && item.version !== 'Unknown' ? ` · ${esc(t('version'))} ${esc(item.version)}` : ''}${item.added ? ` · ${esc(t('added'))} ${esc(item.added)}` : ''}</p></div></div></div>`;
 };
 const clientItem = () => state.items.find(item => item.kind === 'client');
