@@ -46,7 +46,7 @@ T = {
 T["en"]["pages"]["index"] = f"""
 <table class="head" width="100%" cellspacing="0" cellpadding="0"><tr><td><h1>Welcome to Nekochat Reloaded!</h1></td><td align="right" valign="top"><img src="/img/new.gif" width="42" height="16" alt="NEW!"></td></tr></table>
 <div class="news"><marquee behavior="scroll" direction="left" scrollamount="3">*** {{{{LATEST_LINE}}}} *** Play Solitaire, Hearts, Reversi and 3D Pinball with your friends *** Send files in chats, up to 50 MB *** New themes, sounds and helpers in the built-in Windows Update *** </marquee></div>
-<p>&nbsp;</p>
+
 <table class="tiles" cellspacing="0" cellpadding="0"><tr>
 <td><a class="tile" href="download.html">Download<span>Windows, Linux, Android, iPhone</span></a></td>
 <td><a class="tile" href="{WEB}">Try it online<span>open it right here, nothing to install</span></a></td>
@@ -54,7 +54,7 @@ T["en"]["pages"]["index"] = f"""
 <td><a class="tile" href="games.html">Games &amp; Scores<span>who is playing, the best scores</span></a></td>
 </tr></table>
 {{{{NOWPLAYING}}}}
-<p>&nbsp;</p>
+
 <table class="hero" cellspacing="0" cellpadding="0"><tr>
 <td valign="top">
 <p><b>Nekochat Reloaded</b> is a chat program that looks and sounds just like <b>Windows XP</b>. Talk with your friends, make voice calls, share your screen, send files, and play the old Windows games together: Solitaire, Hearts, Reversi, Pinball and more.</p>
@@ -190,7 +190,7 @@ T["en"]["pages"]["about"] = f"""
 T["ru"]["pages"]["index"] = f"""
 <table class="head" width="100%" cellspacing="0" cellpadding="0"><tr><td><h1>Добро пожаловать в Nekochat Reloaded!</h1></td><td align="right" valign="top"><img src="/img/new.gif" width="42" height="16" alt="NEW!"></td></tr></table>
 <div class="news"><marquee behavior="scroll" direction="left" scrollamount="3">*** {{{{LATEST_LINE}}}} *** Играйте с друзьями в Косынку, Червы, Реверси и 3D Pinball *** Отправляйте файлы в чатах, до 50 МБ *** Новые темы, звуки и помощники во встроенном Windows Update *** </marquee></div>
-<p>&nbsp;</p>
+
 <table class="tiles" cellspacing="0" cellpadding="0"><tr>
 <td><a class="tile" href="download.html">Скачать<span>Windows, Linux, Android, iPhone</span></a></td>
 <td><a class="tile" href="{WEB}">Попробовать онлайн<span>откройте прямо здесь, ничего ставить не нужно</span></a></td>
@@ -198,7 +198,7 @@ T["ru"]["pages"]["index"] = f"""
 <td><a class="tile" href="games.html">Игры и рекорды<span>кто играет, лучшие результаты</span></a></td>
 </tr></table>
 {{{{NOWPLAYING}}}}
-<p>&nbsp;</p>
+
 <table class="hero" cellspacing="0" cellpadding="0"><tr>
 <td valign="top">
 <p><b>Nekochat Reloaded</b> — программа для общения, которая выглядит и звучит как <b>Windows XP</b>. Общайтесь с друзьями, звоните, показывайте экран, отправляйте файлы и играйте вместе в старые игры Windows: Косынку, Червы, Реверси, Pinball и другие.</p>
@@ -377,20 +377,25 @@ def page(lang, name):
 {refresh}
 <link rel="shortcut icon" href="/favicon.ico">
 </head>
-<body background="/img/bg.gif" bgcolor="#e2eaf7">
+<body>
 <table class="outer" cellspacing="0" cellpadding="0" border="0">
+<tr><td colspan="2" class="titlebar"><img src="/img/xp/neko-16.png" width="16" height="16" alt=""><span>Nekochat Reloaded - {t['titles'][name]}</span><a class="tb tb-close" href="/{here}" title="{t['nav']['index']}"></a><b class="tb tb-max"></b><b class="tb tb-min"></b></td></tr>
 <tr><td colspan="2" class="top"><a href="/{here}"><img class="banner" src="/img/banner.png" width="760" height="100" alt="Nekochat Reloaded"></a></td></tr>
 <tr>
 <td class="nav" valign="top">
-<div class="head">{t['menu']}</div>
+<div class="pane pane-main"><div class="head"><img src="/img/xp/neko-32.png" width="32" height="32" alt="">{t['menu']}</div><div class="body">
 {nav}
 <a href="{WEB}" class="special">{t['webclient']}</a>
-<div class="head">{t['search']}</div>
+</div></div>
+<div class="pane"><div class="head">{t['search']}</div><div class="body">
 <form action="/{here}catalog.html" method="get"><input type="text" name="q" size="12"> <input type="submit" value="{t['go']}"></form>
-<div class="head">{t['language']}</div>
+</div></div>
+<div class="pane"><div class="head">{t['language']}</div><div class="body">
 <a href="{other_url}">{t['other_name']}</a>
-<div class="head">{t['sound']}</div>
+</div></div>
+<div class="pane"><div class="head">{t['sound']}</div><div class="body">
 <a href="#" id="xp-sound" data-on="{t['soundon']}" data-off="{t['soundoff']}">{t['soundoff']}</a>
+</div></div>
 </td>
 <td class="main" valign="top">
 {t['pages'][name]}
@@ -399,12 +404,13 @@ def page(lang, name):
 </td>
 </tr>
 <tr><td colspan="2" class="foot">
-<p>{t['visitor']} <img class="counter" src="/counter.svg" width="96" height="22" alt="visitor counter"></p>
 <p><img src="/img/btn-ie6.gif" width="88" height="31" alt="Best viewed in Internet Explorer 6"> <img src="/img/btn-res.gif" width="88" height="31" alt="1024 x 768"> <img src="/img/btn-nekochat.gif" width="88" height="31" alt="Nekochat Reloaded"></p>
 <p>{t['disclaimer']}</p>
-<p>&copy; 2026 Nekochat Reloaded Team. {t['updated']}: {now}.</p>
+<p>&copy; 2026 Nekochat Reloaded Team.</p>
 </td></tr>
+<tr><td colspan="2" class="statusbar"><span class="cell grow">{t['visitor']} <img class="counter" src="/counter.svg" width="96" height="22" alt="visitor counter"></span><span class="cell zone"><img src="/img/xp/network.png" width="16" height="16" alt="">Internet</span></td></tr>
 </table>
+<div class="taskbar"><a class="start" href="{WEB}" title="{t['webclient']}"><img src="/img/xp/WindowsLogo-small.png" width="25" height="20" alt="">start</a><span class="task"><img src="/img/xp/neko-16.png" width="16" height="16" alt="">Nekochat Reloaded</span><span class="tray" title="{t['updated']}">{t['updated']}: {now}</span></div>
 <script src="/sound.js?v={BUILD}"></script>
 </body>
 </html>
