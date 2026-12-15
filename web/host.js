@@ -146,6 +146,8 @@
     win.element.remove();
     if (focusedWindow === win) focusedWindow = null;
     xpDesktop.changed();
+    // Windows Update and its install window may have added or removed an add-on: the desktop looks again.
+    xpDesktop.addonsChanged?.();
   }
 
   // ---- window openers (main.js) ------------------------------------------------------
