@@ -739,11 +739,13 @@
       await installRecord({ id: theme, installed: now(), catalogId: `pack:${item.id}`, files: bundleFromEntries(themeEntries) });
     }
     const files = Object.fromEntries(Object.entries(entries).filter(([name]) => contains.some(part => part !== 'theme' && name.startsWith(`${part}/`))).map(([name, bytes]) => [name, new Blob([bytes])]));
+    forgetPackUrls(safeId);   // an update replaces the files: the old blob URLs must not be served again
     await dbPut('packs', { id: safeId, catalogId: item.id, type: item.type, name: info.name || item.displayName, author: info.author || item.author, contains, theme, files });
     return { id: safeId, packs: await listPacks(), themes: await listThemes() };
   }
   // Blob URLs live as long as this page; windows get them resolved (packs.js).
   const packUrls = new Map();
+  function forgetPackUrls(id) { Object.values(packUrls.get(id) || {}).forEach(url => { try { URL.revokeObjectURL(url); } catch {} }); packUrls.delete(id); }
   async function listPacks() {
     const result = [];
     for (const record of (await dbAll('packs')).sort((a, b) => a.id.localeCompare(b.id))) {
