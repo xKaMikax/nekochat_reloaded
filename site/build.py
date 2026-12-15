@@ -379,7 +379,6 @@ def page(lang, name):
 </head>
 <body>
 <table class="outer" cellspacing="0" cellpadding="0" border="0">
-<tr><td colspan="2" class="titlebar"><img src="/img/xp/neko-16.png" width="16" height="16" alt=""><span>Nekochat Reloaded - {t['titles'][name]}</span><a class="tb tb-close" href="/{here}" title="{t['nav']['index']}"></a><b class="tb tb-max"></b><b class="tb tb-min"></b></td></tr>
 <tr><td colspan="2" class="top"><a href="/{here}"><img class="banner" src="/img/banner.png" width="760" height="100" alt="Nekochat Reloaded"></a></td></tr>
 <tr>
 <td class="nav" valign="top">
@@ -404,13 +403,12 @@ def page(lang, name):
 </td>
 </tr>
 <tr><td colspan="2" class="foot">
+<p>{t['visitor']} <img class="counter" src="/counter.svg" width="96" height="22" alt="visitor counter"></p>
 <p><img src="/img/btn-ie6.gif" width="88" height="31" alt="Best viewed in Internet Explorer 6"> <img src="/img/btn-res.gif" width="88" height="31" alt="1024 x 768"> <img src="/img/btn-nekochat.gif" width="88" height="31" alt="Nekochat Reloaded"></p>
 <p>{t['disclaimer']}</p>
-<p>&copy; 2026 Nekochat Reloaded Team.</p>
+<p>&copy; 2026 Nekochat Reloaded Team. {t['updated']}: {now}.</p>
 </td></tr>
-<tr><td colspan="2" class="statusbar"><span class="cell grow">{t['visitor']} <img class="counter" src="/counter.svg" width="96" height="22" alt="visitor counter"></span><span class="cell zone"><img src="/img/xp/network.png" width="16" height="16" alt="">Internet</span></td></tr>
 </table>
-<div class="taskbar"><a class="start" href="{WEB}" title="{t['webclient']}"><img src="/img/xp/WindowsLogo-small.png" width="25" height="20" alt="">start</a><span class="task"><img src="/img/xp/neko-16.png" width="16" height="16" alt="">Nekochat Reloaded</span><span class="tray" title="{t['updated']}">{t['updated']}: {now}</span></div>
 <script src="/sound.js?v={BUILD}"></script>
 </body>
 </html>
