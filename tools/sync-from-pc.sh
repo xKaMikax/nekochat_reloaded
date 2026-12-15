@@ -3,7 +3,7 @@
 # host into every page, like the Android and iPhone copies. Usage: tools/sync-from-pc.sh [PC repo]
 set -euo pipefail
 here="$(cd "$(dirname "$0")/.." && pwd)"
-pc="${1:-$here/..}"
+pc="${1:-$here/../pc}"
 [ -f "$pc/main.js" ] || { echo "PC client not found at $pc" >&2; exit 1; }
 
 # Files that exist only in the browser version survive the copy.
