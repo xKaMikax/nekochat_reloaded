@@ -255,16 +255,23 @@ def downloads_html(release: dict | None, ru: bool, ua: str) -> str:
     if not files:
         return (f'<p><a href="{page}">{"Страница последнего выпуска на GitHub" if ru else "The latest release on GitHub"} &raquo;</a></p>')
     mine = platform_of(ua)
-    out = []
-    first = next((f for f in files if f["platform"] == mine), None)
-    tiles = []
-    if first:
-        tiles.append(f'<a class="tile" href="{html.escape(first["url"])}">{"Скачать" if ru else "Download"} {html.escape(first["label"][1 if ru else 0])}'
-                     f'<span>{html.escape(first["name"])} - {first["size"] / 1048576:.0f} {"МБ" if ru else "MB"}</span></a>')
+    mb = "МБ" if ru else "MB"
+    systems = [("windows", "Windows", "Windows"), ("linux", "Linux", "Linux"), ("android", "Android", "Android"), ("ios", "iPhone / iPad", "iPhone / iPad")]
+    other_label = {"-portable.exe": ("portable", "портативная"), ".deb": (".deb package", "пакет .deb")}
+    choices = []
+    for key, en, ru_name in systems:
+        mine_files = [f for f in files if f["platform"] == key]
+        if not mine_files:
+            continue
+        main_file, extra = mine_files[0], mine_files[1:]
+        more = "".join(f' <a class="also" href="{html.escape(f["url"])}">{"или" if ru else "or"} {next((v[1 if ru else 0] for k, v in other_label.items() if k in f["name"]), html.escape(f["name"]))}</a>' for f in extra)
+        you = f'<em>{"ваша система" if ru else "your system"}</em>' if key == mine else ""
+        choices.append(f'<div class="os os-{key}{" mine" if key == mine else ""}">{you}<a class="os-main" href="{html.escape(main_file["url"])}"><b>{ru_name if ru else en}</b>'
+                       f'<span>{html.escape(main_file["name"])}<br>{main_file["size"] / 1048576:.0f} {mb}</span></a>{more}</div>')
     # the web version works on every system: it is always one of the choices
-    tiles.append(f'<a class="tile" href="/app/">{"Открыть веб-версию" if ru else "Open the web version"}'
-                 f'<span>{"работает в любом браузере, ничего ставить не нужно" if ru else "works in any browser, nothing to install"}</span></a>')
-    out.append(f'<div class="box"><div class="title">{"Для вашей системы" if ru else "For your system"}</div><div class="body">{" ".join(tiles)}</div></div>')
+    choices.append(f'<div class="os os-web{" mine" if not any(f["platform"] == mine for f in files) else ""}"><a class="os-main" href="/app/"><b>{"Веб-версия" if ru else "Web version"}</b>'
+                   f'<span>{"в любом браузере, ничего ставить не нужно" if ru else "in any browser, nothing to install"}</span></a></div>')
+    out = [f'<div class="box"><div class="title">{"Выберите систему" if ru else "Choose your system"}</div><div class="body"><div class="oses">{"".join(choices)}</div></div></div>']
     head = ("Для чего", "Файл", "Размер", "Примечания") if ru else ("For", "File", "Size", "Notes")
     rows = []
     for n, f in enumerate(files):
